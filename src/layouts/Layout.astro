@@ -1,5 +1,6 @@
 ---
 import '../styles/globals.css';
+import companyData from '../lib/company-data.json';
 
 interface Props {
   title?: string;
@@ -21,7 +22,7 @@ const orgJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: '株式会社バリアントコード',
-  alternateName: 'VariantCode Inc.',
+  alternateName: companyData.companyNameEn,
   url: siteUrl,
   logo: `${siteUrl}/images/top/logo_simple.png`,
   description,
