@@ -3,6 +3,8 @@
  * 3 ページ（プライバシーポリシー / 利用規約 / 特定商取引法に基づく表記）で共有する。
  * これらは MOR リポジトリの引き継ぎ（docs/corp-legal-pages-handoff.md）で確定した値。
  */
+import companyData from './company-data.json';
+
 export interface LegalInfo {
   /** 運営会社名 */
   companyName: string;
@@ -18,8 +20,8 @@ export interface LegalInfo {
   productPrice: string;
   /** プライバシーポリシー / 利用規約の最終更新日（＝公開日） */
   publishDate: string;
-  /** 特定商取引法ページの電話番号運用に関する注記 */
-  phoneDisclosureNote: string;
+  /** 特定商取引法ページに掲載する電話番号（会社概要と共通の代表番号） */
+  phone: string;
   /** iOS 最低対応バージョン（MOR 側で確定次第反映。未確定時は null） */
   iosMinVersion: string | null;
   /** Android 最低対応 API レベル（MOR 側で確定次第反映。未確定時は null） */
@@ -34,7 +36,7 @@ export const LEGAL_INFO: LegalInfo = {
   contactEmail: 'support@variantcode.co.jp',
   productPrice: '¥600',
   publishDate: '2026-07-07',
-  phoneDisclosureNote: '請求があれば遅滞なく開示いたします',
+  phone: companyData.contact.phone,
   iosMinVersion: '13.0',
   androidMinApi: '7.0（API 24）',
 };

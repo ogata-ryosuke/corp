@@ -38,7 +38,7 @@ const rowClass = 'grid sm:grid-cols-[200px_1fr] gap-x-lg gap-y-xs py-md border-b
     <div class={rowClass}>
       <dt class={dtClass}>連絡先</dt>
       <dd class="space-y-xs">
-        <p>電話番号: {LEGAL_INFO.phoneDisclosureNote}</p>
+        <p>電話番号: <a href={`tel:${LEGAL_INFO.phone.replaceAll('-', '')}`}>{LEGAL_INFO.phone}</a></p>
         <p>メール: <a href={`mailto:${LEGAL_INFO.contactEmail}`}>{LEGAL_INFO.contactEmail}</a></p>
       </dd>
     </div>
