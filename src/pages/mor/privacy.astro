@@ -66,7 +66,7 @@ const thirdParties = [
       <h3>1.1 利用状況の分析データ（Firebase Analytics 経由）</h3>
       <ul class="list-disc pl-5 space-y-xs">
         <li>初回起動・セッション開始・アプリ削除（Firebase が自動収集する標準イベント）</li>
-        <li>画面遷移、タップ操作のシンボル、確定文字、1 文字削除・全消去の操作、画面解像度、OS バージョン、アプリバージョン、概略地域</li>
+        <li>画面遷移、タップ操作のシンボル、確定文字、1 文字削除・全消去の操作、画面解像度、OS バージョン、アプリバージョン、概略地域（IP アドレスから推定される国・地域。端末の位置情報機能は使用しません）</li>
         <li>符牒の認識・再生（signal、category）</li>
         <li>
           検定（ドリル）関連:
@@ -97,9 +97,10 @@ const thirdParties = [
     </div>
 
     <div class="space-y-sm">
-      <h3>1.3 広告識別子（iOS: IDFA / Android: AAID）</h3>
+      <h3>1.3 広告識別子（iOS: IDFA / Android: AAID）とおおよその地域</h3>
       <ul class="list-disc pl-5 space-y-xs">
         <li>広告の配信（Google AdMob）に広告識別子が利用されることがあります</li>
+        <li>広告の配信にあたり、Google AdMob が IP アドレスから推定したおおよその地域を利用することがあります。本アプリは端末の位置情報機能（GPS など）を使用しません</li>
         <li><strong>iOS</strong>: アプリ起動時に表示される [App Tracking Transparency] ダイアログで許可した場合のみ、IDFA が利用されます</li>
         <li><strong>Android</strong>: 広告 ID は端末の「設定」→「Google」→「広告」からリセット・削除できます</li>
         <li><strong>パーソナライズ広告を行うかどうかは、アプリ内の同意で決まります</strong>（初回起動時の同意画面、および設定画面「プライバシー設定」の「パーソナライズ広告」）。同意がない間は、非パーソナライズ広告（npa=1）のみを要求します</li>
@@ -129,7 +130,8 @@ const thirdParties = [
     <h2>2. 取得しない情報</h2>
     <ul class="list-disc pl-5 space-y-xs">
       <li>氏名・住所・電話番号・メールアドレス</li>
-      <li>生体情報、位置情報、連絡先</li>
+      <li>生体情報、連絡先</li>
+      <li>端末の位置情報機能（GPS など）による位置情報（IP アドレスから推定されるおおよその地域については 1.1・1.3 のとおり）</li>
       <li>学習進捗のクラウド同期は行いません（端末ローカルのみ、shared_preferences）</li>
     </ul>
   </section>
