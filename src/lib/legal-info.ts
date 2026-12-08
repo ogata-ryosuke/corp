@@ -51,4 +51,5 @@ export const LEGAL_LINKS: readonly LegalLink[] = [
   { path: '/mor/privacy/', label: 'プライバシーポリシー' },
   { path: '/mor/terms/', label: '利用規約' },
   { path: '/mor/tokushoho/', label: '特定商取引法に基づく表記' },
+  { path: '/mor/support/', label: 'サポート' },
 ];
