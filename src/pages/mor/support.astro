@@ -1,0 +1,54 @@
+---
+import LegalLayout from '@/components/legal/LegalLayout.astro';
+import { LEGAL_INFO } from '@/lib/legal-info';
+
+const mailto = `mailto:${LEGAL_INFO.contactEmail}`;
+---
+
+<LegalLayout
+  pageTitle="サポート"
+  documentTitle="MOR サポート | 株式会社バリアントコード"
+  description="モールス学習アプリ MOR のサポートページ。お問い合わせ先、購入の復元、無料で遊べる範囲、返金についてご案内します。"
+  path="/mor/support/"
+>
+  <section id="contact" class="space-y-sm">
+    <h2>お問い合わせ</h2>
+    <p>MOR についてのご質問・不具合のご報告は、下記のメールアドレスで承ります。</p>
+    <p><a href={mailto}>{LEGAL_INFO.contactEmail}</a></p>
+    <p>不具合のご報告には、次の情報を添えていただくと確認が早くなります。</p>
+    <ul class="list-disc pl-5 space-y-xs">
+      <li>お使いの端末の機種名と OS のバージョン</li>
+      <li>アプリのバージョン（App Store / Google Play のアプリのページでご確認いただけます）</li>
+      <li>起きたことと、その直前の操作</li>
+    </ul>
+  </section>
+
+  <section id="restore" class="space-y-sm">
+    <h2>購入を復元したい</h2>
+    <p>全アンロックは、購入時と同じ Apple ID / Google アカウントであれば、機種変更や再インストールのあとも追加のお支払いなく復元できます。</p>
+    <ul class="list-disc pl-5 space-y-xs">
+      <li>全アンロックの購入画面にある「<strong>購入を復元</strong>」を押してください（購入画面は、設定画面の全アンロックの欄から開けます）</li>
+      <li>復元されない場合は、購入時と同じアカウントでストアにサインインしていること、および通信環境をご確認ください</li>
+    </ul>
+  </section>
+
+  <section id="free" class="space-y-sm">
+    <h2>無料で遊べる範囲</h2>
+    <ul class="list-disc pl-5 space-y-xs">
+      <li>TOP の電鍵と符牒図鑑は、いつでも無料でご利用いただけます</li>
+      <li>モールス検定は、打鍵の先頭 3 章と聞き取りの先頭 1 章がいつでも無料です</li>
+      <li>その先の章は、動画広告を最後までご覧いただくと、1 日 3 章までその日のうちは無料で開けます。無料で開いた章はその日・その端末限りで、日付が変わると再びロックされます（進み具合は保存されます）</li>
+      <li>全アンロック（買い切り {LEGAL_INFO.productPrice}）をご購入いただくと、すべての章が開き、広告が表示されなくなります</li>
+    </ul>
+  </section>
+
+  <section id="refund" class="space-y-sm">
+    <h2>返金について</h2>
+    <p>お支払いは App Store または Google Play を通じて行われるため、返金の受付と可否の判断は各ストアが行います。手続きは各ストアの案内をご確認ください。詳しくは<a href="/mor/tokushoho/">特定商取引法に基づく表記</a>をご覧ください。</p>
+  </section>
+
+  <section id="privacy" class="space-y-sm">
+    <h2>個人情報の取り扱い</h2>
+    <p>取得する情報と利用目的、開示・削除などのご請求の方法は、<a href="/mor/privacy/">プライバシーポリシー</a>に記載しています。ご請求も上記のメールアドレスで承ります。</p>
+  </section>
+</LegalLayout>
