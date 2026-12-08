@@ -22,7 +22,10 @@ const rowClass = 'grid sm:grid-cols-[200px_1fr] gap-x-lg gap-y-xs py-md border-b
   <dl class="border-t border-border-light">
     <div class={rowClass}>
       <dt class={dtClass}>販売事業者</dt>
-      <dd><p>{LEGAL_INFO.companyName}</p></dd>
+      <dd class="space-y-sm">
+        <p>{LEGAL_INFO.companyName}</p>
+        <p class="text-text-secondary">※ 本商品の決済および配信は、ご利用の端末に応じて App Store（Apple Inc. およびその関連会社）または Google Play（Google LLC およびその関連会社）を通じて行われます。お支払い・返金の手続きは各ストアの定めに従います。本アプリおよび本商品の内容に関するお問い合わせは当社が承ります。</p>
+      </dd>
     </div>
 
     <div class={rowClass}>
@@ -59,13 +62,14 @@ const rowClass = 'grid sm:grid-cols-[200px_1fr] gap-x-lg gap-y-xs py-md border-b
             <tbody>
               <tr class="align-top">
                 <td class="py-2 pr-4 text-text-primary font-mono">mor.remove_ads</td>
-                <td class="py-2 pr-4 text-text-primary">MOR Pro（広告非表示）</td>
+                <td class="py-2 pr-4 text-text-primary">全アンロック（広告非表示込み）</td>
                 <td class="py-2 pr-4 text-text-primary font-semibold whitespace-nowrap">{LEGAL_INFO.productPrice}</td>
                 <td class="py-2 text-text-primary">買い切り（Non-Consumable）</td>
               </tr>
             </tbody>
           </table>
         </div>
+        <p>本商品は 1 回のお支払いで、アプリ内の検定（本アプリの練習コンテンツで、公的な資格・検定試験ではありません）の全ステージ解放・広告非表示・毎日無料枠の待ちゼロ（全部入り）を、本アプリのサービス提供期間中、追加のお支払いなく提供します（自動更新・継続課金はありません。サービスの変更・終了については<a href="/mor/terms/#service-change">利用規約 §8</a> をご確認ください）。</p>
         <p class="text-text-secondary">価格は App Store / Google Play の表示に従います。</p>
       </dd>
     </div>
@@ -92,7 +96,15 @@ const rowClass = 'grid sm:grid-cols-[200px_1fr] gap-x-lg gap-y-xs py-md border-b
 
     <div class={rowClass}>
       <dt class={dtClass}>商品の引き渡し時期</dt>
-      <dd><p>決済完了後ただちにアプリ内で広告非表示が有効になります。</p></dd>
+      <dd class="space-y-sm">
+        <p>決済完了後ただちにアプリ内で以下が有効になります。</p>
+        <ul class="list-disc pl-5 space-y-xs">
+          <li>検定の全ステージの解放（毎日無料枠の待ちなしで、どの章にも即アクセス）</li>
+          <li>全画面・バナー広告の非表示</li>
+        </ul>
+        <p class="text-text-secondary">※ 無料範囲: 購入がなくても、打鍵の先頭 3 章（最初の合図・挨拶・送信の区切り）・聞き取りの先頭 1 章（最初の合図）は恒久的に無料で、さらに毎日 3 章まで、1 章ごとに動画広告を最後まで視聴すると、その日のうちは無料で遊べます（無料枠で開いた章は当日限り・その端末限りで、日付が変わると再度ロックされます。進み具合は保存されます）。符牒図鑑も購入の有無にかかわらず無料でご利用いただけます。本商品はこれらに加えて、残りの全ステージをまとめて解放し、毎日枠の待ちと動画広告の視聴をなくすものです。</p>
+        <p class="text-text-secondary">※ 以前に広告非表示（同一商品 ID <code>mor.remove_ads</code>）をご購入済みの方は、追加のお支払いなく自動的に全アンロックへ移行します。</p>
+      </dd>
     </div>
 
     <div class={rowClass}>
@@ -114,7 +126,7 @@ const rowClass = 'grid sm:grid-cols-[200px_1fr] gap-x-lg gap-y-xs py-md border-b
 
     <div class={rowClass}>
       <dt class={dtClass}>Restore Purchase（購入の復元）</dt>
-      <dd><p>同一 Apple ID / Google アカウントの別端末で再ダウンロードした場合、設定画面の「購入を復元」ボタンから過去の購入を復元できます。</p></dd>
+      <dd><p>同一 Apple ID / Google アカウントの別端末で再ダウンロードした場合、全アンロックの購入画面（ペイウォール）にある「購入を復元」ボタンから過去の購入を復元できます。</p></dd>
     </div>
 
     <div class={rowClass}>
@@ -123,7 +135,6 @@ const rowClass = 'grid sm:grid-cols-[200px_1fr] gap-x-lg gap-y-xs py-md border-b
         <ul class="list-disc pl-5 space-y-xs">
           <li>{iosRequirement}</li>
           <li>{androidRequirement}</li>
-          <li>Web（Firefox / Chrome / Safari 最新版）— 課金機能は提供されません</li>
         </ul>
       </dd>
     </div>

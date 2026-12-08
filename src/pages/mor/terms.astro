@@ -7,7 +7,7 @@ const toc = [
   { id: 'license', label: '利用許諾' },
   { id: 'service', label: 'サービス内容' },
   { id: 'prohibited', label: '禁止事項' },
-  { id: 'billing', label: '課金（広告非表示 IAP）' },
+  { id: 'billing', label: '課金（全アンロック IAP）' },
   { id: 'responsibility', label: 'ユーザの責任' },
   { id: 'disclaimer', label: '免責（学習成果の保証なし）' },
   { id: 'service-change', label: 'サービス変更・終了' },
@@ -41,11 +41,10 @@ const toc = [
     <h2>3. サービス内容</h2>
     <ul class="list-disc pl-5 space-y-xs">
       <li>モールス符号学習支援アプリ</li>
-      <li>Drill モード（全 15 クエスト + 章末チャレンジ、Phase 1）</li>
-      <li>自由打鍵モード（morse_pad）</li>
-      <li>完走時の修了証画像（PNG）生成・SNS シェア</li>
-      <li>すべての学習クエストは無料で利用できます</li>
-      <li>広告非表示 IAP（買い切り）による広告の除去</li>
+      <li>自由打鍵（電鍵を打つと文字へデコードし、既知の符牒と一致した場合はその意味を表示）</li>
+      <li>モールス検定（打鍵・聞き取りの 2 トラック）。本アプリ内の練習コンテンツであり、公的な資格・検定試験ではありません。無料で遊べる範囲と全ステージの解放は <a href="#billing">§5</a> のとおりです</li>
+      <li>符牒図鑑（購入の有無にかかわらず無料）</li>
+      <li>全アンロック IAP（{LEGAL_INFO.productPrice} 買い切り）。内容は <a href="#billing">§5</a> のとおりです</li>
     </ul>
   </section>
 
@@ -64,15 +63,17 @@ const toc = [
   </section>
 
   <section id="billing" class="space-y-md">
-    <h2>5. 課金（広告非表示 IAP）</h2>
+    <h2>5. 課金（全アンロック IAP）</h2>
 
     <div class="space-y-sm">
       <h3>5.1 商品形態</h3>
       <ul class="list-disc pl-5 space-y-xs">
-        <li><strong>MOR Pro（広告非表示） {LEGAL_INFO.productPrice} — 買い切り（Non-Consumable）</strong></li>
-        <li>本 IAP は<strong>広告の除去のみ</strong>を行うものです。すべての学習クエストは購入の有無にかかわらず無料でご利用いただけます</li>
+        <li><strong>全アンロック（広告非表示込み） {LEGAL_INFO.productPrice} — 買い切り（Non-Consumable）</strong>、商品 ID <code>mor.remove_ads</code></li>
+        <li>本商品は、検定の全ステージの解放・広告の非表示・毎日の無料枠の待ちゼロを提供します</li>
+        <li>購入がなくても、打鍵の先頭 3 章・聞き取りの先頭 1 章は恒久的に無料で、さらに毎日 3 章まで、1 章ごとに動画広告を最後まで視聴すると、その日のうちは無料で遊べます（無料枠で開いた章は当日限り・その端末限り）。符牒図鑑は購入の有無にかかわらず無料です</li>
         <li>自動更新 / サブスクリプション / 定期購入は<strong>一切ありません</strong></li>
-        <li>1 回のお支払いで永続的に広告非表示でご利用いただけます</li>
+        <li>1 回のお支払いで、本アプリのサービス提供期間中、追加のお支払いなくご利用いただけます（サービスの変更・終了は <a href="#service-change">§8</a> に従います）</li>
+        <li>以前に広告非表示（同一商品 ID）をご購入済みの方は、追加のお支払いなく自動的に全アンロックへ移行します</li>
       </ul>
     </div>
 
@@ -88,8 +89,8 @@ const toc = [
     <div class="space-y-sm">
       <h3>5.3 Restore Purchase（購入の復元）</h3>
       <ul class="list-disc pl-5 space-y-xs">
-        <li>同一 Apple ID / Google アカウントで別端末にインストールした場合、設定画面の「<strong>購入を復元</strong>」ボタンから過去の購入を復元できます</li>
-        <li>復元失敗（購入履歴なし、ネットワーク障害、アカウント不一致）時はエラー Snackbar で通知します</li>
+        <li>同一 Apple ID / Google アカウントで別端末にインストールした場合、全アンロックの購入画面（ペイウォール）にある「<strong>購入を復元</strong>」ボタンから過去の購入を復元できます</li>
+        <li>復元できる購入が見つかった場合に全アンロックが有効になります。有効にならない場合は、購入時と同じ Apple ID / Google アカウントでサインインしていること、および通信環境をご確認ください</li>
       </ul>
     </div>
 
@@ -111,7 +112,7 @@ const toc = [
     <div class="space-y-sm">
       <h3>5.5 価格改定</h3>
       <ul class="list-disc pl-5 space-y-xs">
-        <li>価格改定はアプリ内告知 + リリースノートで明示します</li>
+        <li>価格は購入画面およびストアの表示に従います。改定した場合はリリースノートでお知らせします</li>
         <li>既存購入者には影響しません（買い切りのため）</li>
       </ul>
     </div>
@@ -145,7 +146,7 @@ const toc = [
     <h2>9. 規約の変更</h2>
     <ul class="list-disc pl-5 space-y-xs">
       <li>本規約は予告なく変更されることがあります</li>
-      <li>重大変更時は 30 日前のアプリ内告知 + 新規同意取得を行います</li>
+      <li>重大な変更は、効力発生の 30 日前までに下記 URL への掲載およびリリースノートでお知らせします</li>
       <li>変更後の規約は本アプリ内または <a href="/mor/terms/">https://variantcode.co.jp/mor/terms</a> に掲載した時点で効力を生じます</li>
     </ul>
   </section>
@@ -153,9 +154,8 @@ const toc = [
   <section id="copyright" class="space-y-sm">
     <h2>10. 著作権・知的財産</h2>
     <ul class="list-disc pl-5 space-y-xs">
-      <li>本アプリ内の画像（Rive ツリー、UI 画像、完走 PNG）、コード、テキストの著作権は当社に帰属します</li>
-      <li>完走 PNG 画像の<strong>個人 SNS 共有（X / LINE 等）の非商用利用</strong>は許諾します</li>
-      <li>商用利用（販売、広告）は別途許諾が必要です</li>
+      <li>本アプリ内の画像（Rive ツリー、UI 画像）、コード、テキストの著作権は当社に帰属します</li>
+      <li>本アプリの画像・テキストの商用利用（販売、広告）は別途許諾が必要です</li>
       <li>アプリ UI スクリーンショットの紹介・レビュー目的の引用は黙認します（フェアユース範囲）</li>
     </ul>
   </section>
