@@ -16,9 +16,9 @@ export interface LegalInfo {
   postalCode: string;
   /** 法務ページ用の連絡先メールアドレス */
   contactEmail: string;
-  /** 広告非表示 IAP の価格（税込）。改定時はここ 1 箇所を更新すればよい */
+  /** 全アンロック IAP の価格（税込）。改定時はここ 1 箇所を更新すればよい */
   productPrice: string;
-  /** プライバシーポリシー / 利用規約の最終更新日（＝公開日） */
+  /** プライバシーポリシー / 利用規約の最終更新日 */
   publishDate: string;
   /** 特定商取引法ページに掲載する電話番号（会社概要と共通の代表番号） */
   phone: string;
@@ -35,7 +35,7 @@ export const LEGAL_INFO: LegalInfo = {
   postalCode: '192-0082',
   contactEmail: 'support@variantcode.co.jp',
   productPrice: '¥600',
-  publishDate: '2026-07-07',
+  publishDate: '2026-12-09',
   phone: companyData.contact.phone,
   iosMinVersion: '13.0',
   androidMinApi: '7.0（API 24）',

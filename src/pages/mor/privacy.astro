@@ -7,6 +7,8 @@ const toc = [
   { id: 'not-collect', label: '取得しない情報' },
   { id: 'purpose', label: '利用目的' },
   { id: 'third-party', label: '第三者提供' },
+  { id: 'foreign-transfer', label: '外国にある第三者への提供' },
+  { id: 'security', label: '安全管理措置' },
   { id: 'rights', label: 'ユーザーの権利' },
   { id: 'children', label: '子ども向け配慮' },
   { id: 'consent-ui', label: '同意 UI フロー（初回起動）' },
@@ -22,7 +24,7 @@ const thirdParties = [
     url: 'https://firebase.google.com/support/privacy',
   },
   {
-    provider: 'Google LLC（Firebase Crashlytics、Phase 2+）',
+    provider: 'Google LLC（Firebase Crashlytics）',
     purpose: 'クラッシュレポート',
     retention: '90 日',
     url: 'https://firebase.google.com/support/privacy',
@@ -63,20 +65,24 @@ const thirdParties = [
     <div class="space-y-sm">
       <h3>1.1 利用状況の分析データ（Firebase Analytics 経由）</h3>
       <ul class="list-disc pl-5 space-y-xs">
-        <li>画面遷移、タップ操作のシンボル、確定文字、画面解像度、OS バージョン、アプリバージョン、概略地域</li>
+        <li>初回起動・セッション開始・アプリ削除（Firebase が自動収集する標準イベント）</li>
+        <li>画面遷移、タップ操作のシンボル、確定文字、1 文字削除・全消去の操作、画面解像度、OS バージョン、アプリバージョン、概略地域</li>
+        <li>符牒の認識・再生（signal、category）</li>
         <li>
-          Drill モード関連:
+          検定（ドリル）関連:
           <ul class="list-[circle] pl-5 space-y-xs mt-xs">
-            <li>クエストクリア状況（quest_id、mode、wpm、attempt_count、seconds_in_session）</li>
-            <li>ペルソナ自己申告（cipher / ham / other、初回起動時の survey 結果）</li>
-            <li>Rive ツリー点灯率（25% / 50% / 75% / 100% milestone）</li>
-            <li>IAP 関連イベント（ペイウォール表示、購入完了、product_id）</li>
+            <li>ステージクリア（stage、mode、tier）</li>
+            <li>全ステージ達成（mode）</li>
+            <li>ヒント表示（mode）</li>
           </ul>
         </li>
+        <li>IAP 関連イベント（ペイウォール表示、購入・復元の結果、商品 ID）</li>
+        <li>同意送信（分析・パーソナライズ広告の各同意の有無 1/0）</li>
         <li>
           広告関連:
           <ul class="list-[circle] pl-5 space-y-xs mt-xs">
-            <li>広告インプレッション（ad_unit_id、placement、eCPM）</li>
+            <li>広告インプレッション（バナー / リワード動画の別）</li>
+            <li>リワード動画（ステージクリア時に任意で視聴できる動画広告、および無料枠でステージを開くときに視聴する動画広告）の提示と、その結果（視聴完了・途中で閉じた・表示できなかった）</li>
           </ul>
         </li>
         <li><strong>個人を特定する情報（氏名・住所・電話番号など）は取得しません</strong></li>
@@ -84,7 +90,7 @@ const thirdParties = [
     </div>
 
     <div class="space-y-sm">
-      <h3>1.2 クラッシュ情報（Firebase Crashlytics 経由 — モバイル版のみ、Phase 2+ で本格導入）</h3>
+      <h3>1.2 クラッシュ情報（Firebase Crashlytics 経由 — モバイル版のみ、リリースビルドで有効）</h3>
       <ul class="list-disc pl-5 space-y-xs">
         <li>スタックトレース、デバイス機種、OS バージョン</li>
       </ul>
@@ -93,25 +99,28 @@ const thirdParties = [
     <div class="space-y-sm">
       <h3>1.3 広告識別子（iOS: IDFA / Android: AAID）</h3>
       <ul class="list-disc pl-5 space-y-xs">
-        <li>アプリ起動時に表示される [App Tracking Transparency] ダイアログでユーザーが許可した場合のみ</li>
-        <li>拒否時は非パーソナライズ広告（npa=1）で配信</li>
+        <li>広告の配信（Google AdMob）に広告識別子が利用されることがあります</li>
+        <li><strong>iOS</strong>: アプリ起動時に表示される [App Tracking Transparency] ダイアログで許可した場合のみ、IDFA が利用されます</li>
+        <li><strong>Android</strong>: 広告 ID は端末の「設定」→「Google」→「広告」からリセット・削除できます</li>
+        <li><strong>パーソナライズ広告を行うかどうかは、アプリ内の同意で決まります</strong>（初回起動時の同意画面、および設定画面「プライバシー設定」の「パーソナライズ広告」）。同意がない間は、非パーソナライズ広告（npa=1）のみを要求します</li>
       </ul>
     </div>
 
     <div class="space-y-sm">
       <h3>1.4 購入記録</h3>
       <ul class="list-disc pl-5 space-y-xs">
-        <li>App Store / Google Play が管理。MOR 自体は端末ローカルに「広告非表示の権利保有」フラグ（mor.remove_ads）のみ保存</li>
+        <li>App Store / Google Play が管理。MOR 自体は端末ローカルに「全アンロック（{LEGAL_INFO.productPrice} 全部入り）の権利保有」フラグ（mor.entitlement.proRemoved、商品 ID mor.remove_ads）のみ保存。本フラグは広告非表示・全ステージ解放・毎日枠の待ちゼロをまとめて表します</li>
+        <li>無料枠の消費状況（mor.unlock.freeDaily.&lt;日付&gt;）と既存ユーザー判定（mor.entitlement.grandfatheredV2）も端末ローカルのみに保存し、送信しません</li>
       </ul>
     </div>
 
     <div class="space-y-sm">
-      <h3>1.5 修了証情報（端末内のみ、送信なし）</h3>
+      <h3>1.5 誤答履歴（端末内のみ、送信なし）</h3>
       <ul class="list-disc pl-5 space-y-xs">
-        <li>ユーザが入力した修了証ユーザ名と発行日（mor.drill.certificate）</li>
-        <li>完走 PNG 画像生成のためにのみ使用</li>
+        <li>直近の誤答符牒のリングバッファ（mor.drill.mistakes、件数上限付き）</li>
+        <li>現在は端末内に記録するのみです。今後、復習機能などアプリ内の学習補助に利用する予定です</li>
         <li>アプリアンインストール時に消去</li>
-        <li><strong>送信先なし</strong>（端末ローカル完結）</li>
+        <li><strong>送信先なし</strong>（端末ローカル完結・解析には送信しません）</li>
       </ul>
     </div>
   </section>
@@ -122,16 +131,13 @@ const thirdParties = [
       <li>氏名・住所・電話番号・メールアドレス</li>
       <li>生体情報、位置情報、連絡先</li>
       <li>学習進捗のクラウド同期は行いません（端末ローカルのみ、shared_preferences）</li>
-      <li>修了証ユーザ名は任意入力、入力スキップ可</li>
     </ul>
   </section>
 
   <section id="purpose" class="space-y-sm">
     <h2>3. 利用目的</h2>
     <ul class="list-disc pl-5 space-y-xs">
-      <li>機能改善（どの文字でつまずきやすいか、クエスト難易度の偏り検出）</li>
-      <li>ペルソナ別仮説検証</li>
-      <li>速度別重ね掛け overlay の認知率測定（Phase 2+）</li>
+      <li>機能改善（どの文字・符牒でつまずきやすいか、検定の難易度の偏り検出）</li>
       <li>不具合修正（Crashlytics）</li>
       <li>広告の配信と効果測定（Google AdMob）</li>
       <li>課金処理（App Store / Google Play）</li>
@@ -168,6 +174,28 @@ const thirdParties = [
     </div>
   </section>
 
+  <section id="foreign-transfer" class="space-y-sm">
+    <h2>4.1 外国にある第三者への提供について</h2>
+    <ul class="list-disc pl-5 space-y-xs">
+      <li>上表の送信先（Google LLC / Apple Inc.）はいずれも<strong>アメリカ合衆国</strong>に所在する事業者です</li>
+      <li>米国の個人情報の保護に関する制度については、個人情報保護委員会が公表する「<a href="https://www.ppc.go.jp/personalinfo/legal/kaiseihogohou/#gaikoku" target="_blank" rel="noopener noreferrer">外国における個人情報の保護に関する制度等の調査</a>」をご参照ください</li>
+      <li>各送信先が講ずる個人情報の保護のための措置は、上表のプライバシーポリシー URL に記載されています。いずれも OECD プライバシーガイドライン 8 原則に相当する措置を講じている事業者であることを当社が確認のうえ利用しています</li>
+      <li>送信される情報は <a href="#collect">§1</a> に記載の範囲（個人を特定する情報を含みません）に限られます</li>
+    </ul>
+  </section>
+
+  <section id="security" class="space-y-sm">
+    <h2>4.2 安全管理措置</h2>
+    <p>当社は、取り扱う個人関連情報・個人情報の漏えい、滅失または毀損の防止のため、次の措置を講じます。</p>
+    <ul class="list-disc pl-5 space-y-xs">
+      <li><strong>組織的安全管理措置</strong>: 個人情報保護管理者（<a href="#contact">§9</a>）を設置し、取扱者と権限を限定。漏えい等の事案発生時の報告・連絡体制を整備</li>
+      <li><strong>人的安全管理措置</strong>: 取扱者に対し、個人情報の取扱いに関する留意事項の周知・教育を実施</li>
+      <li><strong>物理的安全管理措置</strong>: 分析データ（Firebase）へのアクセスは当社管理のアカウントに限定し、端末・媒体の盗難・紛失防止措置を講じます</li>
+      <li><strong>技術的安全管理措置</strong>: 分析コンソールへのアクセス制御（多要素認証・最小権限）、送信経路の暗号化（TLS）。アプリは個人を特定する情報を送信しません</li>
+      <li><strong>外的環境の把握</strong>: 送信先事業者の所在国（米国）の制度を把握したうえで、上記の措置を講じます（<a href="#foreign-transfer">§4.1</a>）</li>
+    </ul>
+  </section>
+
   <section id="rights" class="space-y-md">
     <h2>5. ユーザーの権利</h2>
 
@@ -175,17 +203,19 @@ const thirdParties = [
       <h3>5.1 同意の撤回</h3>
       <ul class="list-disc pl-5 space-y-xs">
         <li>広告識別子の同意撤回: 端末の「設定」→「プライバシー」から ATT / AAID を変更可能</li>
-        <li>分析データ送信の同意撤回: アプリ内設定画面の「分析データ送信」スイッチで OFF にできます</li>
+        <li>分析データ送信の同意撤回: アプリ内の設定画面「プライバシー設定」にある「分析データの送信」スイッチで、いつでも OFF にできます（OFF にした時点で以後の送信を停止します）</li>
+        <li>パーソナライズ広告の同意撤回: 同じ「プライバシー設定」の「パーソナライズ広告」スイッチで、いつでも OFF にできます（OFF にした後の広告リクエストから非パーソナライズになります。OFF でも広告自体は表示されます）</li>
+        <li>いずれも OFF のままで全機能をご利用いただけます</li>
       </ul>
     </div>
 
     <div class="space-y-sm">
       <h3>5.2 GDPR / CCPA / APPI に基づく権利</h3>
       <ul class="list-disc pl-5 space-y-xs">
-        <li><strong>開示請求</strong>（APPI 第 28 条 / GDPR Art. 15）: user_pseudo_id をご提示いただき、Firebase BigQuery export から該当 ID のデータを 30 日以内に CSV で提供</li>
-        <li><strong>削除請求 / 忘れられる権利</strong>（APPI 第 30 条 / GDPR Art. 17）: user_pseudo_id をご提示いただき、Firebase Analytics の User Deletion API で削除実行（60 日以内完了）</li>
-        <li><strong>訂正請求</strong>: persona_self_id 等の修正はアプリ内で可能、Firebase 側削除と再送信で対応</li>
-        <li><strong>CCPA「Do Not Sell My Personal Information」</strong>: アプリ内設定画面から AdMob パーソナライズ広告を OFF にできます</li>
+        <li><strong>開示請求・削除請求</strong>（APPI / GDPR Art. 15・17）: <a href="#contact">§9</a> のお問い合わせ窓口へご連絡ください。当アプリは氏名・メールアドレス等を取得しておらず、分析データはアプリのインストールごとに自動生成される識別子にのみ紐づきます。この識別子はアプリ上に表示されないため、<strong>ご本人のデータを特定できない場合があります</strong>。特定できた場合は、開示は 30 日以内、削除は 60 日以内に対応します</li>
+        <li><strong>ご自身でできる削除・停止</strong>: アプリをアンインストールすると端末内のデータは消去され、識別子も再インストール時に新しく作り直されます。分析データは送信先で最長 14 ヶ月保管された後、自動的に削除されます</li>
+        <li><strong>訂正請求</strong>: 当アプリが送信するのは操作ログが中心で、個別に訂正すべき個人情報は保持していません。以後の送信停止はアプリ内の設定画面「プライバシー設定」の「分析データの送信」OFF で可能です</li>
+        <li><strong>CCPA「Do Not Sell My Personal Information」</strong>: 当社は個人情報を販売しません。パーソナライズ広告は、アプリ内の設定画面「プライバシー設定」の「パーソナライズ広告」スイッチで OFF にできます</li>
       </ul>
     </div>
 
@@ -193,7 +223,7 @@ const thirdParties = [
       <h3>5.3 アンインストール</h3>
       <ul class="list-disc pl-5 space-y-xs">
         <li>アンインストールにより端末ローカルのデータは消去されます</li>
-        <li>広告非表示 IAP は同一 Apple ID / Google アカウントで Restore Purchase により復元可能</li>
+        <li>全アンロック（{LEGAL_INFO.productPrice} 全部入り）IAP は同一 Apple ID / Google アカウントで Restore Purchase により復元可能</li>
       </ul>
     </div>
   </section>
@@ -202,14 +232,14 @@ const thirdParties = [
     <h2>6. 子ども向け配慮</h2>
     <ul class="list-disc pl-5 space-y-xs">
       <li>本アプリは <strong>13 歳以上</strong> を対象とします（COPPA / Google AdMob 標準）</li>
-      <li>初回起動時の同意モーダルで「13 歳以上であることの確認」を取得します</li>
+      <li>初回起動時の同意画面で「13 歳以上であることの確認」を取得します</li>
       <li>13 歳未満の利用は利用規約違反となります</li>
     </ul>
   </section>
 
   <section id="consent-ui" class="space-y-sm">
     <h2>7. 同意 UI フロー（初回起動）</h2>
-    <p>オンボーディング前に以下のモーダルを表示します。</p>
+    <p>初回起動時、アプリを使い始める前に同意画面を表示します。</p>
     <ul class="list-disc pl-5 space-y-xs">
       <li>利用規約への同意（必須）</li>
       <li>プライバシーポリシーへの同意（必須）</li>
@@ -217,6 +247,7 @@ const thirdParties = [
       <li>分析データ送信の許可（任意、拒否でも全機能利用可）</li>
       <li>パーソナライズ広告の許可（任意、拒否でも非パーソナライズ広告は表示）</li>
     </ul>
+    <p>同意状態は端末内（mor.legal.consent_state）に保存します。任意の 2 項目は、設定画面「プライバシー設定」でいつでも変更できます（<a href="#rights">§5.1</a>）。本ポリシーを改訂したときは、本ページの更新と最終更新日の変更によりお知らせします。</p>
   </section>
 
   <section id="jurisdiction" class="space-y-sm">
