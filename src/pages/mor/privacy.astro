@@ -11,7 +11,7 @@ const toc = [
   { id: 'security', label: '安全管理措置' },
   { id: 'rights', label: 'ユーザーの権利' },
   { id: 'children', label: '子ども向け配慮' },
-  { id: 'consent-ui', label: '同意 UI フロー（初回起動）' },
+  { id: 'consent-ui', label: '初回起動時の同意' },
   { id: 'jurisdiction', label: '法的管轄' },
   { id: 'contact', label: 'お問い合わせ' },
 ];
@@ -20,7 +20,7 @@ const thirdParties = [
   {
     provider: 'Google LLC（Firebase Analytics）',
     purpose: '分析',
-    retention: '14 ヶ月（GA4 デフォルト）',
+    retention: '最長 14 ヶ月',
     url: 'https://firebase.google.com/support/privacy',
   },
   {
@@ -96,43 +96,34 @@ const thirdParties = [
     </div>
 
     <div class="space-y-sm">
-      <h3>1.2 クラッシュ情報（Firebase Crashlytics 経由 — モバイル版のみ、リリースビルドで有効）</h3>
+      <h3>1.2 クラッシュ情報（Firebase Crashlytics 経由）</h3>
       <ul class="list-disc pl-5 space-y-xs">
         <li>スタックトレース、デバイス機種、OS バージョン</li>
       </ul>
     </div>
 
     <div class="space-y-sm">
-      <h3>1.3 広告識別子（iOS: IDFA / Android: AAID）とおおよその地域</h3>
+      <h3>1.3 広告の配信のための情報（Google AdMob 経由）</h3>
       <ul class="list-disc pl-5 space-y-xs">
         <li>広告の配信（Google AdMob）に広告識別子が利用されることがあります</li>
         <li>広告の配信にあたり、Google AdMob が IP アドレスから推定したおおよその地域を利用することがあります。本アプリは端末の位置情報機能（GPS など）を使用しません</li>
+        <li>Google AdMob は、広告の配信と効果測定のため、アプリの利用状況（起動や画面の表示など）、広告の表示・タップ、アプリの動作状況（起動時間などの診断情報）を収集することがあります</li>
+        <li>iOS で ATT を許可した場合、これらの情報は、他社のアプリやウェブサイトをまたいだ広告（トラッキング）に使われることがあります</li>
         <li><strong>iOS</strong>: アプリ起動時に表示される [App Tracking Transparency] ダイアログで許可した場合のみ、IDFA が利用されます</li>
         <li><strong>Android</strong>: 広告 ID は端末の「設定」→「Google」→「広告」からリセット・削除できます</li>
-        <li><strong>パーソナライズ広告を行うかどうかは、アプリ内の同意で決まります</strong>（初回起動時の同意画面、および設定画面「プライバシー設定」の「パーソナライズ広告」）。同意がない間は、非パーソナライズ広告（npa=1）のみを要求します</li>
+        <li><strong>パーソナライズ広告を行うかどうかは、アプリ内の同意で決まります</strong>（初回起動時の同意画面、および設定画面「プライバシー設定」の「パーソナライズ広告」）。同意がない間は、パーソナライズされていない広告のみを表示します</li>
       </ul>
     </div>
 
     <div class="space-y-sm">
       <h3>1.4 購入記録</h3>
       <ul class="list-disc pl-5 space-y-xs">
-        <li>App Store / Google Play が管理。MOR 自体は端末ローカルに「全アンロック（{LEGAL_INFO.productPrice} 全部入り）の権利保有」フラグ（mor.entitlement.proRemoved、商品 ID mor.remove_ads）のみ保存。本フラグは広告非表示・全ステージ解放・毎日枠の待ちゼロをまとめて表します</li>
-        <li>無料枠の消費状況（mor.unlock.freeDaily.&lt;日付&gt;）と既存ユーザー判定（mor.entitlement.grandfatheredV2）も端末ローカルのみに保存し、送信しません</li>
+        <li>購入の記録は App Store / Google Play が管理します。本アプリは、全アンロックを購入済みかどうかを端末内に保存するだけです</li>
       </ul>
     </div>
 
     <div class="space-y-sm">
-      <h3>1.5 誤答履歴（端末内のみ、送信なし）</h3>
-      <ul class="list-disc pl-5 space-y-xs">
-        <li>直近の誤答符牒のリングバッファ（mor.drill.mistakes、件数上限付き）</li>
-        <li>現在は端末内に記録するのみです。今後、復習機能などアプリ内の学習補助に利用する予定です</li>
-        <li>アプリアンインストール時に消去</li>
-        <li><strong>送信先なし</strong>（端末ローカル完結・解析には送信しません）</li>
-      </ul>
-    </div>
-
-    <div class="space-y-sm">
-      <h3>1.6 通知の配信のための情報（OneSignal 経由）</h3>
+      <h3>1.5 通知の配信のための情報（OneSignal 経由）</h3>
       <p>学習の再開をお知らせする通知などを届けるため、OneSignal, Inc. の通知配信サービスを利用します。初回起動時の同意（<a href="#consent-ui">§7</a> の必須 3 項目）が済んだ後に、次の情報が送信されます。</p>
       <ul class="list-disc pl-5 space-y-xs">
         <li>通知の宛先となる端末のプッシュトークン、OneSignal がインストールごとに自動生成する識別子</li>
@@ -141,7 +132,7 @@ const thirdParties = [
         <li>利用状況の概要（初回・最終の起動日時、起動回数、利用時間の合計）</li>
         <li>通知の出し分けに使う区分（全アンロックの購入有無、クリアした打鍵レッスンの数、記録のある聞き取りステージの数）</li>
         <li>通知の表示・開封の記録</li>
-        <li>通知を受け取るかどうかは、端末の通知許可で決まります（最初のステージをクリアしたときに許可をお尋ねします）。許可しなくても全機能をご利用いただけます</li>
+        <li>通知を受け取るかどうかは、端末の通知許可で決まります（初回起動時の同意が済んだ直後に許可をお尋ねします）。許可しなくても全機能をご利用いただけます</li>
         <li><strong>個人を特定する情報（氏名・メールアドレスなど）は送信しません</strong></li>
       </ul>
     </div>
@@ -153,7 +144,7 @@ const thirdParties = [
       <li>氏名・住所・電話番号・メールアドレス</li>
       <li>生体情報、連絡先</li>
       <li>端末の位置情報機能（GPS など）による位置情報（IP アドレスから推定されるおおよその地域については 1.1・1.3 のとおり）</li>
-      <li>学習進捗のクラウド同期は行いません（端末ローカルのみ、shared_preferences）</li>
+      <li>学習の進み具合や誤答の記録（端末内にのみ保存し、送信しません）</li>
     </ul>
   </section>
 
@@ -229,7 +220,7 @@ const thirdParties = [
         <li>広告識別子の同意撤回: 端末の「設定」→「プライバシー」から ATT / AAID を変更可能</li>
         <li>分析データ送信の同意撤回: アプリ内の設定画面「プライバシー設定」にある「分析データの送信」スイッチで、いつでも OFF にできます（OFF にした時点で以後の送信を停止します）</li>
         <li>パーソナライズ広告の同意撤回: 同じ「プライバシー設定」の「パーソナライズ広告」スイッチで、いつでも OFF にできます（OFF にした後の広告リクエストから非パーソナライズになります。OFF でも広告自体は表示されます）</li>
-        <li>通知の停止: 端末の「設定」→「通知」→「MOR」で、いつでも通知を OFF にできます。OFF にすると通知は届かなくなりますが、<a href="#collect">§1.6</a> の利用状況の概要は引き続き OneSignal に送信されます。送信そのものを止めるには、アプリをアンインストールしてください</li>
+        <li>通知の停止: 端末の「設定」→「通知」→「MOR」で、いつでも通知を OFF にできます。OFF にすると通知は届かなくなりますが、<a href="#collect">§1.5</a> の利用状況の概要は引き続き OneSignal に送信されます。送信そのものを止めるには、アプリをアンインストールしてください</li>
         <li>いずれも OFF のままで全機能をご利用いただけます</li>
       </ul>
     </div>
@@ -263,7 +254,7 @@ const thirdParties = [
   </section>
 
   <section id="consent-ui" class="space-y-sm">
-    <h2>7. 同意 UI フロー（初回起動）</h2>
+    <h2>7. 初回起動時の同意</h2>
     <p>初回起動時、アプリを使い始める前に同意画面を表示します。</p>
     <ul class="list-disc pl-5 space-y-xs">
       <li>利用規約への同意（必須）</li>
@@ -272,7 +263,7 @@ const thirdParties = [
       <li>分析データ送信の許可（任意、拒否でも全機能利用可）</li>
       <li>パーソナライズ広告の許可（任意、拒否でも非パーソナライズ広告は表示）</li>
     </ul>
-    <p>同意状態は端末内（mor.legal.consent_state）に保存します。任意の 2 項目は、設定画面「プライバシー設定」でいつでも変更できます（<a href="#rights">§5.1</a>）。本ポリシーを改訂したときは、本ページの更新と最終更新日の変更によりお知らせします。</p>
+    <p>同意の内容は端末内に保存します。任意の 2 項目は、設定画面「プライバシー設定」でいつでも変更できます（<a href="#rights">§5.1</a>）。本ポリシーを改訂したときは、本ページの更新と最終更新日の変更によりお知らせします。</p>
   </section>
 
   <section id="jurisdiction" class="space-y-sm">

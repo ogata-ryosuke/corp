@@ -37,7 +37,7 @@ export const LEGAL_INFO: LegalInfo = {
   productPrice: '¥600',
   publishDate: '2026-12-09',
   phone: companyData.contact.phone,
-  iosMinVersion: '13.0',
+  iosMinVersion: '15.0',
   androidMinApi: '7.0（API 24）',
 };
 
