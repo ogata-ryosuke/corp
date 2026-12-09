@@ -47,6 +47,12 @@ const thirdParties = [
     retention: 'Apple 標準',
     url: 'https://www.apple.com/legal/privacy/',
   },
+  {
+    provider: 'OneSignal, Inc.',
+    purpose: '通知の配信',
+    retention: 'OneSignal 標準',
+    url: 'https://onesignal.com/privacy_policy',
+  },
 ];
 ---
 
@@ -124,6 +130,21 @@ const thirdParties = [
         <li><strong>送信先なし</strong>（端末ローカル完結・解析には送信しません）</li>
       </ul>
     </div>
+
+    <div class="space-y-sm">
+      <h3>1.6 通知の配信のための情報（OneSignal 経由）</h3>
+      <p>学習の再開をお知らせする通知などを届けるため、OneSignal, Inc. の通知配信サービスを利用します。初回起動時の同意（<a href="#consent-ui">§7</a> の必須 3 項目）が済んだ後に、次の情報が送信されます。</p>
+      <ul class="list-disc pl-5 space-y-xs">
+        <li>通知の宛先となる端末のプッシュトークン、OneSignal がインストールごとに自動生成する識別子</li>
+        <li>端末の機種、OS バージョン、言語、タイムゾーン、アプリバージョン、通知の許可状態</li>
+        <li>IP アドレス、および IP アドレスから推定される国（端末の位置情報機能は使用しません）</li>
+        <li>利用状況の概要（初回・最終の起動日時、起動回数、利用時間の合計）</li>
+        <li>通知の出し分けに使う区分（全アンロックの購入有無、クリアした打鍵レッスンの数、記録のある聞き取りステージの数）</li>
+        <li>通知の表示・開封の記録</li>
+        <li>通知を受け取るかどうかは、端末の通知許可で決まります（最初のステージをクリアしたときに許可をお尋ねします）。許可しなくても全機能をご利用いただけます</li>
+        <li><strong>個人を特定する情報（氏名・メールアドレスなど）は送信しません</strong></li>
+      </ul>
+    </div>
   </section>
 
   <section id="not-collect" class="space-y-sm">
@@ -143,6 +164,7 @@ const thirdParties = [
       <li>不具合修正（Crashlytics）</li>
       <li>広告の配信と効果測定（Google AdMob）</li>
       <li>課金処理（App Store / Google Play）</li>
+      <li>通知の配信と、その出し分け・効果測定（OneSignal）</li>
     </ul>
   </section>
 
@@ -179,7 +201,7 @@ const thirdParties = [
   <section id="foreign-transfer" class="space-y-sm">
     <h2>4.1 外国にある第三者への提供について</h2>
     <ul class="list-disc pl-5 space-y-xs">
-      <li>上表の送信先（Google LLC / Apple Inc.）はいずれも<strong>アメリカ合衆国</strong>に所在する事業者です</li>
+      <li>上表の送信先（Google LLC / Apple Inc. / OneSignal, Inc.）はいずれも<strong>アメリカ合衆国</strong>に所在する事業者です</li>
       <li>米国の個人情報の保護に関する制度については、個人情報保護委員会が公表する「<a href="https://www.ppc.go.jp/personalinfo/legal/kaiseihogohou/#gaikoku" target="_blank" rel="noopener noreferrer">外国における個人情報の保護に関する制度等の調査</a>」をご参照ください</li>
       <li>各送信先が講ずる個人情報の保護のための措置は、上表のプライバシーポリシー URL に記載されています。いずれも OECD プライバシーガイドライン 8 原則に相当する措置を講じている事業者であることを当社が確認のうえ利用しています</li>
       <li>送信される情報は <a href="#collect">§1</a> に記載の範囲（個人を特定する情報を含みません）に限られます</li>
@@ -207,6 +229,7 @@ const thirdParties = [
         <li>広告識別子の同意撤回: 端末の「設定」→「プライバシー」から ATT / AAID を変更可能</li>
         <li>分析データ送信の同意撤回: アプリ内の設定画面「プライバシー設定」にある「分析データの送信」スイッチで、いつでも OFF にできます（OFF にした時点で以後の送信を停止します）</li>
         <li>パーソナライズ広告の同意撤回: 同じ「プライバシー設定」の「パーソナライズ広告」スイッチで、いつでも OFF にできます（OFF にした後の広告リクエストから非パーソナライズになります。OFF でも広告自体は表示されます）</li>
+        <li>通知の停止: 端末の「設定」→「通知」→「MOR」で、いつでも通知を OFF にできます。OFF にすると通知は届かなくなりますが、<a href="#collect">§1.6</a> の利用状況の概要は引き続き OneSignal に送信されます。送信そのものを止めるには、アプリをアンインストールしてください</li>
         <li>いずれも OFF のままで全機能をご利用いただけます</li>
       </ul>
     </div>
