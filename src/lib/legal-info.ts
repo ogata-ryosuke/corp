@@ -53,3 +53,14 @@ export const LEGAL_LINKS: readonly LegalLink[] = [
   { path: '/mor/tokushoho/', label: '特定商取引法に基づく表記' },
   { path: '/mor/support/', label: 'サポート' },
 ];
+
+/**
+ * 英語版法務ページ（/mor/en/*）の相互リンク定義。
+ * 特商法とサポートは日本語のみのため、その旨をラベルに出す。
+ */
+export const LEGAL_LINKS_EN: readonly LegalLink[] = [
+  { path: '/mor/en/privacy/', label: 'Privacy Policy' },
+  { path: '/mor/en/terms/', label: 'Terms of Use' },
+  { path: '/mor/tokushoho/', label: 'Specified Commercial Transactions Act Notation (Japanese)' },
+  { path: '/mor/support/', label: 'Support (Japanese)' },
+];

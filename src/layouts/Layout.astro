@@ -2,13 +2,26 @@
 import '../styles/globals.css';
 import companyData from '../lib/company-data.json';
 
+interface Alternate {
+  /** hreflang 値（例: ja / en） */
+  hreflang: string;
+  /** サイト内パス（例: /mor/en/terms/） */
+  path: string;
+}
+
 interface Props {
   title?: string;
   description?: string;
   image?: string;
+  /** <html lang> と og:locale を決める。既定は日本語 */
+  lang?: 'ja' | 'en';
+  /** 同じ内容の他言語版（hreflang 用。任意） */
+  alternates?: Alternate[];
 }
 
 const {
+  lang = 'ja',
+  alternates = [],
   title = '株式会社バリアントコード',
   description = 'Webシステム・スマホアプリ・基幹システム構築などのソフトウェア開発事業を拡大中です。エンジニアにとって働きやすい環境を作る。',
   image = '/images/top/logo.jpg',
@@ -17,6 +30,11 @@ const {
 const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://variantcode.co.jp';
 const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://variantcode.co.jp').toString();
 const ogImage = new URL(image, Astro.site ?? 'https://variantcode.co.jp').toString();
+const ogLocale = lang === 'en' ? 'en_US' : 'ja_JP';
+const alternateLinks = alternates.map(alt => ({
+  hreflang: alt.hreflang,
+  href: new URL(alt.path, Astro.site ?? 'https://variantcode.co.jp').toString(),
+}));
 
 const orgJsonLd = {
   '@context': 'https://schema.org',
@@ -30,7 +48,7 @@ const orgJsonLd = {
 ---
 
 <!doctype html>
-<html lang="ja">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -39,6 +57,7 @@ const orgJsonLd = {
     <meta name="author" content="株式会社バリアントコード" />
     <meta name="theme-color" content="#ffffff" />
     <link rel="canonical" href={canonical} />
+    {alternateLinks.map(alt => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
 
     <meta property="og:site_name" content="株式会社バリアントコード" />
     <meta property="og:title" content={title} />
@@ -46,7 +65,7 @@ const orgJsonLd = {
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:locale" content={ogLocale} />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
