@@ -1,0 +1,189 @@
+---
+/**
+ * MOR Terms of Use (English translation of /mor/terms/).
+ * The Japanese page is authoritative. Keep this page in step with src/pages/mor/terms.astro.
+ */
+import LegalLayout from '@/components/legal/LegalLayout.astro';
+import { LEGAL_INFO } from '@/lib/legal-info';
+
+const toc = [
+  { id: 'apply', label: 'Application' },
+  { id: 'license', label: 'License' },
+  { id: 'service', label: 'Service Description' },
+  { id: 'prohibited', label: 'Prohibited Conduct' },
+  { id: 'billing', label: 'Payments (Full Unlock IAP)' },
+  { id: 'responsibility', label: 'User Responsibilities' },
+  { id: 'disclaimer', label: 'Disclaimer (No Guarantee of Learning Outcomes)' },
+  { id: 'service-change', label: 'Changes to and Termination of the Service' },
+  { id: 'terms-change', label: 'Changes to These Terms' },
+  { id: 'copyright', label: 'Copyright and Intellectual Property' },
+  { id: 'oss', label: 'OSS Licenses' },
+  { id: 'governing-law', label: 'Governing Law and Jurisdiction' },
+  { id: 'contact', label: 'Contact' },
+];
+---
+
+<LegalLayout
+  lang="en"
+  pageTitle="Terms of Use"
+  documentTitle="MOR Terms of Use | Variant Code K.K."
+  description="Terms of Use for MOR, a Morse code learning app: license, prohibited conduct, payments, disclaimers, governing law and jurisdiction."
+  path="/mor/en/terms/"
+  alternatePath="/mor/terms/"
+  updated={LEGAL_INFO.publishDate}
+  toc={toc}
+>
+  <p slot="notice" class="text-small text-text-secondary bg-bg-section border border-border-light rounded-card p-md">
+    This is an English translation provided for convenience. The <a href="/mor/terms/" hreflang="ja" class="text-primary-700 hover:text-primary-900 underline">Japanese version</a> is the authoritative text. In the event of any discrepancy or inconsistency between the Japanese version and this English translation, the Japanese version shall prevail.
+  </p>
+
+  <section id="apply" class="space-y-sm">
+    <h2>1. Application</h2>
+    <p>These Terms set out the conditions for using MOR (the “App”). By installing or using the App, the user is deemed to have agreed to these Terms.</p>
+  </section>
+
+  <section id="license" class="space-y-sm">
+    <h2>2. License</h2>
+    <p>{LEGAL_INFO.companyName} (Variant Code K.K.; the “Company”) grants the user a non-exclusive, non-transferable, non-sublicensable right to use the App.</p>
+  </section>
+
+  <section id="service" class="space-y-sm">
+    <h2>3. Service Description</h2>
+    <ul class="list-disc pl-5 space-y-xs">
+      <li>A Morse code learning support app</li>
+      <li>Free keying (when you tap the key, your input is decoded into characters, and if it matches a known signal (procedural signal or abbreviation), its meaning is displayed)</li>
+      <li>Morse Exam (two tracks: keying and listening). This is practice content within the App and is not an official qualification or certification examination. The range playable for free and the unlocking of all stages are as described in <a href="#billing">§5</a></li>
+      <li>Signal Dictionary (free regardless of whether a purchase has been made)</li>
+      <li>Full Unlock IAP ({LEGAL_INFO.productPrice}, one-time purchase). Its contents are as described in <a href="#billing">§5</a></li>
+    </ul>
+  </section>
+
+  <section id="prohibited" class="space-y-sm">
+    <h2>4. Prohibited Conduct</h2>
+    <p>Users must not engage in any of the following:</p>
+    <ul class="list-disc pl-5 space-y-xs">
+      <li>Conduct that violates laws or regulations or is contrary to public order and morals</li>
+      <li>Reverse engineering, decompiling or disassembling the App</li>
+      <li>Attempting to unlock the IAP by improper means, such as via jailbreak or root</li>
+      <li>Modifying, making secondary use of, or redistributing the App</li>
+      <li>Conduct that infringes the intellectual property rights of the Company or any third party</li>
+      <li>Improper use of the App or unauthorized access to servers</li>
+      <li>Use by means of automation scripts or bots</li>
+    </ul>
+  </section>
+
+  <section id="billing" class="space-y-md">
+    <h2>5. Payments (Full Unlock IAP)</h2>
+
+    <div class="space-y-sm">
+      <h3>5.1 Product</h3>
+      <ul class="list-disc pl-5 space-y-xs">
+        <li><strong>Full Unlock (including ad removal) {LEGAL_INFO.productPrice} — one-time purchase (Non-Consumable)</strong>, product ID <code>mor.remove_ads</code></li>
+        <li>This product unlocks all stages of the Exam, removes ads, and removes the need to wait for the daily free allowance</li>
+        <li>Even without a purchase, the first 3 chapters of keying and the first chapter of listening are free at all times, and in addition, up to 3 chapters per day can be played free for the rest of that day by watching a video ad to the end for each chapter (a chapter opened through the free allowance is available only on that day and only on that device). The Signal Dictionary is free regardless of whether a purchase has been made</li>
+        <li>There is <strong>no</strong> auto-renewal, subscription or recurring billing <strong>whatsoever</strong></li>
+        <li>With a single payment, you may use the product without any additional payment for as long as the App’s service is provided (changes to and termination of the service are subject to <a href="#service-change">§8</a>)</li>
+      </ul>
+    </div>
+
+    <div class="space-y-sm">
+      <h3>5.2 Purchase Procedure</h3>
+      <ul class="list-disc pl-5 space-y-xs">
+        <li>Purchases within the App are processed through the App Store / Google Play</li>
+        <li>The price is displayed on the purchase screen</li>
+        <li>Be sure to review the Notation based on the Act on Specified Commercial Transactions (特定商取引法に基づく表記) (<a href="/mor/tokushoho/" hreflang="ja">/mor/tokushoho</a>, available in Japanese only)</li>
+      </ul>
+    </div>
+
+    <div class="space-y-sm">
+      <h3>5.3 Restore Purchase</h3>
+      <ul class="list-disc pl-5 space-y-xs">
+        <li>If you install the App on another device using the same Apple ID / Google account, you can restore your past purchase from the “<strong>Restore Purchase</strong>” button on the Full Unlock purchase screen (paywall)</li>
+        <li>Full Unlock is activated if a restorable purchase is found. If it is not activated, please check that you are signed in with the same Apple ID / Google account used for the purchase, and check your network connection</li>
+      </ul>
+    </div>
+
+    <div class="space-y-sm">
+      <h3>5.4 Refunds</h3>
+      <ul class="list-disc pl-5 space-y-xs">
+        <li>The App operator <strong>does not issue refunds directly</strong></li>
+        <li>
+          If you wish to request a refund, please follow the standard Apple / Google procedure:
+          <ul class="list-[circle] pl-5 space-y-xs mt-xs">
+            <li><strong>iOS</strong>: Settings → Apple ID → Purchase History → “Report a Problem”</li>
+            <li><strong>Android</strong>: Google Play Store → Menu → “Help &amp; feedback”</li>
+          </ul>
+        </li>
+        <li>Whether a refund is granted is determined by Apple / Google</li>
+      </ul>
+    </div>
+
+    <div class="space-y-sm">
+      <h3>5.5 Price Changes</h3>
+      <ul class="list-disc pl-5 space-y-xs">
+        <li>The price is as displayed on the purchase screen and in the store. If the price is changed, we will announce it in the release notes</li>
+        <li>Existing purchasers are not affected (because it is a one-time purchase)</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="responsibility" class="space-y-sm">
+    <h2>6. User Responsibilities</h2>
+    <ul class="list-disc pl-5 space-y-xs">
+      <li>Users are responsible for managing their Apple ID / Google account</li>
+      <li>Attempting to unlock the IAP by improper means constitutes a violation of these Terms</li>
+      <li>Being 13 years of age or older is a condition of use (see <a href="/mor/en/privacy/#children">§6</a> of the Privacy Policy)</li>
+    </ul>
+  </section>
+
+  <section id="disclaimer" class="space-y-sm">
+    <h2>7. Disclaimer (No Guarantee of Learning Outcomes)</h2>
+    <ul class="list-disc pl-5 space-y-xs">
+      <li>The App is provided as is. The Company makes no warranty as to the accuracy, completeness or continuity of the App</li>
+      <li>The Company shall not be liable for any damage arising from the use of, or inability to use, the App, except in cases of the Company’s willful misconduct or gross negligence</li>
+      <li><strong>The App provides a learning experience but does not guarantee learning outcomes (mastery of Morse code, or proficiency sufficient for professional use)</strong></li>
+    </ul>
+  </section>
+
+  <section id="service-change" class="space-y-sm">
+    <h2>8. Changes to and Termination of the Service</h2>
+    <p>The Company may change the contents of the App or terminate its provision without prior notice.</p>
+  </section>
+
+  <section id="terms-change" class="space-y-sm">
+    <h2>9. Changes to These Terms</h2>
+    <ul class="list-disc pl-5 space-y-xs">
+      <li>These Terms may be changed without prior notice</li>
+      <li>Material changes will be announced by posting at the URL below and in the release notes at least 30 days before they take effect</li>
+      <li>The revised Terms take effect when they are posted within the App or at <a href="/mor/terms/" hreflang="ja">https://variantcode.co.jp/mor/terms</a></li>
+    </ul>
+  </section>
+
+  <section id="copyright" class="space-y-sm">
+    <h2>10. Copyright and Intellectual Property</h2>
+    <ul class="list-disc pl-5 space-y-xs">
+      <li>Copyright in the images, code and text within the App belongs to the Company</li>
+      <li>Commercial use (sale, advertising) of the App’s images or text requires separate permission</li>
+      <li>Quoting screenshots of the App UI for the purpose of introduction or review is tacitly permitted (within the scope of fair use)</li>
+    </ul>
+  </section>
+
+  <section id="oss" class="space-y-sm">
+    <h2>11. OSS Licenses</h2>
+    <p>The licenses of the OSS libraries used in the App can be viewed from “OSS Licenses” on the Settings screen.</p>
+  </section>
+
+  <section id="governing-law" class="space-y-sm">
+    <h2>12. Governing Law and Jurisdiction</h2>
+    <p>These Terms are governed by the laws of Japan. The Tokyo District Court shall have exclusive agreed jurisdiction as the court of first instance over any dispute relating to the App.</p>
+  </section>
+
+  <section id="contact" class="space-y-sm">
+    <h2>13. Contact</h2>
+    <address class="not-italic space-y-1">
+      <p>{LEGAL_INFO.companyName} (Variant Code K.K.)</p>
+      <p>{LEGAL_INFO.registeredAddress}</p>
+      <p>Email: <a href={`mailto:${LEGAL_INFO.contactEmail}`}>{LEGAL_INFO.contactEmail}</a></p>
+    </address>
+  </section>
+</LegalLayout>

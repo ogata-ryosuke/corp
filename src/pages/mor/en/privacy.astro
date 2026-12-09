@@ -1,0 +1,297 @@
+---
+/**
+ * MOR Privacy Policy (English translation of /mor/privacy/).
+ * The Japanese page is authoritative. Keep this page in step with src/pages/mor/privacy.astro.
+ */
+import LegalLayout from '@/components/legal/LegalLayout.astro';
+import { LEGAL_INFO } from '@/lib/legal-info';
+
+const toc = [
+  { id: 'collect', label: 'Information We Collect' },
+  { id: 'not-collect', label: 'Information We Do Not Collect' },
+  { id: 'purpose', label: 'Purposes of Use' },
+  { id: 'third-party', label: 'Provision to Third Parties' },
+  { id: 'foreign-transfer', label: 'Provision to Third Parties in Foreign Countries' },
+  { id: 'security', label: 'Security Control Measures' },
+  { id: 'rights', label: 'Your Rights' },
+  { id: 'children', label: 'Consideration for Children' },
+  { id: 'consent-ui', label: 'Consent at First Launch' },
+  { id: 'jurisdiction', label: 'Legal Jurisdiction' },
+  { id: 'contact', label: 'Contact' },
+];
+
+const thirdParties = [
+  {
+    provider: 'Google LLC (Firebase Analytics)',
+    purpose: 'Analytics',
+    retention: 'Up to 14 months',
+    url: 'https://firebase.google.com/support/privacy',
+  },
+  {
+    provider: 'Google LLC (Firebase Crashlytics)',
+    purpose: 'Crash reports',
+    retention: '90 days',
+    url: 'https://firebase.google.com/support/privacy',
+  },
+  {
+    provider: 'Google LLC (Google AdMob)',
+    purpose: 'Ad delivery',
+    retention: 'Default',
+    url: 'https://policies.google.com/privacy',
+  },
+  {
+    provider: 'Google LLC (Google Play, IAP)',
+    purpose: 'Payment processing',
+    retention: 'Google standard',
+    url: 'https://policies.google.com/privacy',
+  },
+  {
+    provider: 'Apple Inc. (App Store Connect, IAP)',
+    purpose: 'Payment processing',
+    retention: 'Apple standard',
+    url: 'https://www.apple.com/legal/privacy/',
+  },
+  {
+    provider: 'OneSignal, Inc.',
+    purpose: 'Notification delivery',
+    retention: 'OneSignal standard',
+    url: 'https://onesignal.com/privacy_policy',
+  },
+];
+---
+
+<LegalLayout
+  lang="en"
+  pageTitle="Privacy Policy"
+  documentTitle="MOR Privacy Policy | Variant Code K.K."
+  description="Privacy Policy for MOR, a Morse code learning app: information collected, purposes of use, provision to third parties, and your rights (GDPR / CCPA / APPI)."
+  path="/mor/en/privacy/"
+  alternatePath="/mor/privacy/"
+  updated={LEGAL_INFO.publishDate}
+  toc={toc}
+>
+  <p slot="notice" class="text-small text-text-secondary bg-bg-section border border-border-light rounded-card p-md">
+    This is an English translation provided for convenience. The <a href="/mor/privacy/" hreflang="ja" class="text-primary-700 hover:text-primary-900 underline">Japanese version</a> is the authoritative text. In the event of any discrepancy or inconsistency between the Japanese version and this English translation, the Japanese version shall prevail.
+  </p>
+
+  <section id="collect" class="space-y-md">
+    <h2>1. Information We Collect</h2>
+    <p>MOR may collect the following information.</p>
+
+    <div class="space-y-sm">
+      <h3>1.1 Usage Analytics Data (via Firebase Analytics)</h3>
+      <ul class="list-disc pl-5 space-y-xs">
+        <li>First open, session start and app removal (standard events automatically collected by Firebase)</li>
+        <li>Screen transitions, symbols of tap input, confirmed characters, single-character delete and clear-all operations, screen resolution, OS version, app version, approximate region (country/region estimated from the IP address; the device’s location features are not used)</li>
+        <li>Recognition and playback of signals (signal, category)</li>
+        <li>
+          Exam (drill) related:
+          <ul class="list-[circle] pl-5 space-y-xs mt-xs">
+            <li>Stage clear (stage, mode, tier)</li>
+            <li>All stages completed (mode)</li>
+            <li>Hint displayed (mode)</li>
+          </ul>
+        </li>
+        <li>IAP-related events (paywall display, results of purchase and restore, product ID)</li>
+        <li>Consent submission (whether consent was given for analytics and for personalized ads, each as 1/0)</li>
+        <li>
+          Ad-related:
+          <ul class="list-[circle] pl-5 space-y-xs mt-xs">
+            <li>Ad impressions (banner or rewarded video)</li>
+            <li>Offering of rewarded videos (video ads that can optionally be watched when clearing a stage, and video ads watched when opening a stage through the free allowance) and their results (watched to the end, closed partway, could not be displayed)</li>
+          </ul>
+        </li>
+        <li><strong>We do not collect information that identifies an individual (such as name, address or telephone number)</strong></li>
+      </ul>
+    </div>
+
+    <div class="space-y-sm">
+      <h3>1.2 Crash Information (via Firebase Crashlytics)</h3>
+      <ul class="list-disc pl-5 space-y-xs">
+        <li>Stack traces, device model, OS version</li>
+      </ul>
+    </div>
+
+    <div class="space-y-sm">
+      <h3>1.3 Information for Delivering Ads (via Google AdMob)</h3>
+      <ul class="list-disc pl-5 space-y-xs">
+        <li>Advertising identifiers may be used for ad delivery (Google AdMob)</li>
+        <li>In delivering ads, Google AdMob may use an approximate region estimated from the IP address. The App does not use the device’s location features (such as GPS)</li>
+        <li>For ad delivery and measurement of ad effectiveness, Google AdMob may collect app usage (such as app launches and screen views), ad views and taps, and app performance (diagnostic information such as launch time)</li>
+        <li>If you allow ATT on iOS, this information may be used for advertising across other companies’ apps and websites (tracking)</li>
+        <li><strong>iOS</strong>: The IDFA is used only if you allow it in the [App Tracking Transparency] dialog shown when the App starts</li>
+        <li><strong>Android</strong>: The advertising ID can be reset or deleted from the device’s “Settings” → “Google” → “Ads”</li>
+        <li><strong>Whether personalized ads are served is determined by your consent within the App</strong> (the consent screen at first launch, and “Personalized ads” under “Privacy settings” on the Settings screen). While consent has not been given, only non-personalized ads are displayed</li>
+      </ul>
+    </div>
+
+    <div class="space-y-sm">
+      <h3>1.4 Purchase Records</h3>
+      <ul class="list-disc pl-5 space-y-xs">
+        <li>Purchase records are managed by the App Store / Google Play. The App only stores on the device whether Full Unlock has been purchased</li>
+      </ul>
+    </div>
+
+    <div class="space-y-sm">
+      <h3>1.5 Information for Delivering Notifications (via OneSignal)</h3>
+      <p>To deliver notifications such as reminders to resume learning, we use the notification delivery service of OneSignal, Inc. After the consent at first launch (the three required items in <a href="#consent-ui">§7</a>) has been completed, the following information is transmitted:</p>
+      <ul class="list-disc pl-5 space-y-xs">
+        <li>The device’s push token to which notifications are addressed, and an identifier that OneSignal automatically generates for each installation</li>
+        <li>Device model, OS version, language, time zone, app version, and notification permission status</li>
+        <li>IP address, and the country estimated from the IP address (the device’s location features are not used)</li>
+        <li>A summary of usage (date and time of first and last launch, number of launches, total usage time)</li>
+        <li>Segments used to tailor notifications (whether Full Unlock has been purchased, the number of keying lessons cleared, and the number of listening stages with records)</li>
+        <li>Records of notifications being displayed and opened</li>
+        <li>Whether you receive notifications is determined by the device’s notification permission (we ask for permission immediately after the consent at first launch has been completed). You can use all features even if you do not allow notifications</li>
+        <li><strong>We do not transmit information that identifies an individual (such as name or email address)</strong></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="not-collect" class="space-y-sm">
+    <h2>2. Information We Do Not Collect</h2>
+    <ul class="list-disc pl-5 space-y-xs">
+      <li>Name, address, telephone number, email address</li>
+      <li>Biometric information, contacts</li>
+      <li>Location information obtained through the device’s location features (such as GPS) (the approximate region estimated from the IP address is handled as described in 1.1 and 1.3)</li>
+      <li>Records of learning progress and mistakes (stored only on the device and not transmitted)</li>
+    </ul>
+  </section>
+
+  <section id="purpose" class="space-y-sm">
+    <h2>3. Purposes of Use</h2>
+    <ul class="list-disc pl-5 space-y-xs">
+      <li>Improving features (identifying which characters and signals users tend to struggle with, and detecting imbalances in Exam difficulty)</li>
+      <li>Fixing bugs (Crashlytics)</li>
+      <li>Delivering ads and measuring their effectiveness (Google AdMob)</li>
+      <li>Processing payments (App Store / Google Play)</li>
+      <li>Delivering notifications, tailoring them and measuring their effectiveness (OneSignal)</li>
+    </ul>
+  </section>
+
+  <section id="third-party" class="space-y-sm">
+    <h2>4. Provision to Third Parties</h2>
+    <div class="overflow-x-auto -mx-4 sm:mx-0 px-4 sm:px-0">
+      <table class="w-full border-collapse text-body">
+        <thead>
+          <tr class="border-b-2 border-border-light text-left">
+            <th class="py-2 pr-4 font-semibold text-text-primary align-bottom">Recipient</th>
+            <th class="py-2 pr-4 font-semibold text-text-primary align-bottom">Purpose</th>
+            <th class="py-2 pr-4 font-semibold text-text-primary align-bottom whitespace-nowrap">Retention period</th>
+            <th class="py-2 font-semibold text-text-primary align-bottom">Privacy policy</th>
+          </tr>
+        </thead>
+        <tbody>
+          {thirdParties.map(row => (
+            <tr class="border-b border-border-light align-top">
+              <td class="py-2 pr-4 text-text-primary">{row.provider}</td>
+              <td class="py-2 pr-4 text-text-primary whitespace-nowrap">{row.purpose}</td>
+              <td class="py-2 pr-4 text-text-primary">{row.retention}</td>
+              <td class="py-2 text-text-primary">
+                <a href={row.url} target="_blank" rel="noopener noreferrer" class="break-all">
+                  {row.url}
+                </a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="foreign-transfer" class="space-y-sm">
+    <h2>4.1 Provision to Third Parties in Foreign Countries</h2>
+    <ul class="list-disc pl-5 space-y-xs">
+      <li>All of the recipients in the table above (Google LLC / Apple Inc. / OneSignal, Inc.) are businesses located in the <strong>United States of America</strong></li>
+      <li>For information on the system for the protection of personal information in the United States, please refer to the “<a href="https://www.ppc.go.jp/personalinfo/legal/kaiseihogohou/#gaikoku" target="_blank" rel="noopener noreferrer">Survey on Systems for the Protection of Personal Information in Foreign Countries</a>” (外国における個人情報の保護に関する制度等の調査, in Japanese) published by the Personal Information Protection Commission of Japan (個人情報保護委員会)</li>
+      <li>The measures each recipient takes to protect personal information are described at the privacy policy URLs in the table above. We use each of these recipients after confirming that it takes measures equivalent to the eight principles of the OECD Privacy Guidelines</li>
+      <li>The information transmitted is limited to the scope described in <a href="#collect">§1</a> (and does not include information that identifies an individual)</li>
+    </ul>
+  </section>
+
+  <section id="security" class="space-y-sm">
+    <h2>4.2 Security Control Measures</h2>
+    <p>To prevent leakage, loss or damage of the personally referable information and personal information we handle, we take the following measures:</p>
+    <ul class="list-disc pl-5 space-y-xs">
+      <li><strong>Organizational security measures</strong>: We have appointed a personal information protection manager (<a href="#contact">§9</a>) and limit the persons who handle the information and their access rights. We have established a reporting and communication system for incidents such as leaks</li>
+      <li><strong>Human security measures</strong>: We inform and train the persons who handle personal information on matters to be noted in handling it</li>
+      <li><strong>Physical security measures</strong>: Access to analytics data (Firebase) is limited to accounts managed by the Company, and we take measures to prevent theft or loss of devices and media</li>
+      <li><strong>Technical security measures</strong>: Access control for the analytics console (multi-factor authentication, least privilege) and encryption of the transmission path (TLS). The App does not transmit information that identifies an individual</li>
+      <li><strong>Understanding the external environment</strong>: We take the above measures after understanding the system of the country where the recipients are located (the United States) (<a href="#foreign-transfer">§4.1</a>)</li>
+    </ul>
+  </section>
+
+  <section id="rights" class="space-y-md">
+    <h2>5. Your Rights</h2>
+
+    <div class="space-y-sm">
+      <h3>5.1 Withdrawal of Consent</h3>
+      <ul class="list-disc pl-5 space-y-xs">
+        <li>Withdrawing consent for advertising identifiers: you can change ATT / AAID from the device’s “Settings” → “Privacy”</li>
+        <li>Withdrawing consent to sending analytics data: you can turn it OFF at any time with the “Send analytics data” switch in “Privacy settings” on the App’s Settings screen (transmission stops from the moment you turn it OFF)</li>
+        <li>Withdrawing consent to personalized ads: you can turn it OFF at any time with the “Personalized ads” switch in the same “Privacy settings” (ad requests become non-personalized from the point you turn it OFF; ads are still displayed even when it is OFF)</li>
+        <li>Stopping notifications: you can turn notifications OFF at any time from the device’s “Settings” → “Notifications” → “MOR”. If you turn them OFF, you will no longer receive notifications, but the summary of usage in <a href="#collect">§1.5</a> will continue to be transmitted to OneSignal. To stop the transmission itself, please uninstall the App</li>
+        <li>You can use all features with any of these turned OFF</li>
+      </ul>
+    </div>
+
+    <div class="space-y-sm">
+      <h3>5.2 Rights under the GDPR / CCPA / APPI</h3>
+      <p>(“APPI” refers to Japan’s Act on the Protection of Personal Information (個人情報の保護に関する法律).)</p>
+      <ul class="list-disc pl-5 space-y-xs">
+        <li><strong>Requests for disclosure and deletion</strong> (APPI / GDPR Art. 15 and 17): please contact the inquiry desk in <a href="#contact">§9</a>. The App does not collect names, email addresses or the like, and analytics data is linked only to an identifier automatically generated for each installation of the App. Because this identifier is not displayed in the App, <strong>we may be unable to identify your data</strong>. If we are able to identify it, we will respond to disclosure requests within 30 days and deletion requests within 60 days</li>
+        <li><strong>Deletion and stopping that you can do yourself</strong>: uninstalling the App erases the data on the device, and the identifier is newly created on reinstallation. Analytics data is automatically deleted after being retained by the recipient for up to 14 months</li>
+        <li><strong>Requests for correction</strong>: what the App transmits is mainly operation logs, and we do not hold personal information that would need to be individually corrected. You can stop future transmission by turning OFF “Send analytics data” in “Privacy settings” on the App’s Settings screen</li>
+        <li><strong>CCPA “Do Not Sell My Personal Information”</strong>: the Company does not sell personal information. Personalized ads can be turned OFF with the “Personalized ads” switch in “Privacy settings” on the App’s Settings screen</li>
+      </ul>
+    </div>
+
+    <div class="space-y-sm">
+      <h3>5.3 Uninstalling</h3>
+      <ul class="list-disc pl-5 space-y-xs">
+        <li>Uninstalling erases the data stored locally on the device</li>
+        <li>The Full Unlock ({LEGAL_INFO.productPrice} all-inclusive) IAP can be restored with Restore Purchase using the same Apple ID / Google account</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="children" class="space-y-sm">
+    <h2>6. Consideration for Children</h2>
+    <ul class="list-disc pl-5 space-y-xs">
+      <li>The App is intended for users <strong>13 years of age or older</strong> (COPPA / Google AdMob standard)</li>
+      <li>On the consent screen at first launch, we obtain “confirmation that you are 13 years of age or older”</li>
+      <li>Use by persons under 13 constitutes a violation of the <a href="/mor/en/terms/">Terms of Use</a></li>
+    </ul>
+  </section>
+
+  <section id="consent-ui" class="space-y-sm">
+    <h2>7. Consent at First Launch</h2>
+    <p>At first launch, a consent screen is displayed before you start using the App.</p>
+    <ul class="list-disc pl-5 space-y-xs">
+      <li>Agreement to the Terms of Use (required)</li>
+      <li>Agreement to the Privacy Policy (required)</li>
+      <li>Confirmation that you are 13 years of age or older (required)</li>
+      <li>Permission to send analytics data (optional; all features are available even if declined)</li>
+      <li>Permission for personalized ads (optional; non-personalized ads are displayed even if declined)</li>
+    </ul>
+    <p>Your consent choices are stored on the device. The two optional items can be changed at any time in “Privacy settings” on the Settings screen (<a href="#rights">§5.1</a>). When we revise this Policy, we will notify you by updating this page and changing the last updated date.</p>
+  </section>
+
+  <section id="jurisdiction" class="space-y-sm">
+    <h2>8. Legal Jurisdiction</h2>
+    <ul class="list-disc pl-5 space-y-xs">
+      <li>Governing law: the laws of Japan</li>
+      <li>Dispute resolution: Tokyo District Court</li>
+    </ul>
+  </section>
+
+  <section id="contact" class="space-y-sm">
+    <h2>9. Contact</h2>
+    <address class="not-italic space-y-1">
+      <p>{LEGAL_INFO.companyName} (Variant Code K.K.)</p>
+      <p>{LEGAL_INFO.registeredAddress}</p>
+      <p>Personal information protection manager: {LEGAL_INFO.representative} (Ryosuke Ogata)</p>
+      <p>Email: <a href={`mailto:${LEGAL_INFO.contactEmail}`}>{LEGAL_INFO.contactEmail}</a></p>
+    </address>
+  </section>
+</LegalLayout>
