@@ -1,0 +1,731 @@
+/* MOR ランディングページ（/mor/）専用。コーポレートの Tailwind とは切り離している。 */
+:root {
+  --mor-cream: #e6dcb6;
+  --mor-ink: #3e1900;
+  --mor-olive: #192200;
+  --mor-bordeaux: #611f1c;
+  --mor-brass: #97743c;
+  --mor-brown: #7a5940;
+  --mor-dark-brown: #4e3400;
+  --mor-gray: #afab93;
+  --mor-amber: #f3a811;
+  --mor-knob: #5a4a22;
+
+  --font-ja: 'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+  --font-en: Outfit, var(--font-ja);
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --pad-x: 48px;
+  --space-section: 88px;
+  --text-poster: clamp(46px, 8.3vw, 120px);
+  --text-h2: clamp(34px, 6vw, 84px);
+  --tick: 12px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--mor-cream);
+  color: var(--mor-ink);
+  font-family: var(--font-ja);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+a {
+  color: inherit;
+}
+a:hover {
+  color: var(--mor-bordeaux);
+}
+button {
+  font-family: inherit;
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--mor-amber);
+  outline-offset: 3px;
+}
+h1,
+h2,
+p,
+ul,
+figure {
+  margin: 0;
+}
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+.en {
+  font-family: var(--font-en);
+}
+.mono {
+  font-family: var(--font-mono);
+}
+.ph {
+  display: inline-block;
+}
+.wrap {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: var(--pad-x);
+}
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+.skip:focus {
+  left: 8px;
+  top: 8px;
+  z-index: 10;
+  padding: 8px 12px;
+  background: var(--mor-ink);
+  color: var(--mor-cream);
+}
+
+/* 目盛りの帯 */
+.ticks {
+  height: 14px;
+  background-image: repeating-linear-gradient(to right, var(--tick-color, var(--mor-ink)) 0 2px, transparent 2px var(--tick));
+}
+.ticks--light {
+  --tick-color: var(--mor-gray);
+}
+
+/* ヘッダー */
+.site-header {
+  border-bottom: 2px solid var(--mor-ink);
+}
+.site-header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 32px;
+  padding-block: 10px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+.brand img {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+}
+.brand span {
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: 0.22em;
+}
+.page-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 26px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.page-nav a {
+  padding: 12px 0;
+  text-decoration: none;
+}
+
+/* ヒーロー */
+.hero-head {
+  padding-top: 28px;
+}
+.eyebrow {
+  font-size: 15px;
+  font-weight: 700;
+}
+.poster {
+  font-weight: 900;
+  font-size: var(--text-poster);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+.poster .en {
+  font-weight: 800;
+}
+.hero-head .poster {
+  margin: 4px 0 20px;
+}
+
+/* 電鍵の帯 */
+.key-band {
+  background: var(--mor-olive);
+  color: var(--mor-cream);
+  scroll-margin-top: 16px;
+}
+.key-band .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px 48px;
+  padding-block: 28px 36px;
+}
+.key-panel {
+  flex: 1 1 420px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.key-lead {
+  font-size: 17px;
+  font-weight: 700;
+}
+.marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 34px;
+}
+.marks-group {
+  display: flex;
+  gap: 12px;
+}
+.mark {
+  display: block;
+  width: clamp(20px, 3.3vw, 44px);
+  height: clamp(20px, 3.3vw, 44px);
+  border: 2px solid var(--mor-gray);
+  border-radius: 50%;
+}
+.mark--dash {
+  width: clamp(46px, 7.4vw, 100px);
+  border-radius: 8px;
+}
+.mark.is-lit {
+  background: var(--mor-amber);
+  border-color: var(--mor-amber);
+}
+.gauge {
+  max-width: 560px;
+}
+.gauge-bar {
+  position: relative;
+  height: 16px;
+  background: var(--mor-ink);
+  border: 1px solid var(--mor-brown);
+}
+.gauge-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--mor-amber);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.gauge-fill.is-down {
+  transform: scaleX(1);
+  transition: transform 600ms linear;
+}
+.gauge-line {
+  position: absolute;
+  left: 36.7%; /* 220ms ÷ 600ms。ここを越えて離すとツー */
+  top: -6px;
+  bottom: -6px;
+  width: 2px;
+  background: var(--mor-cream);
+}
+.gauge-legend {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--mor-gray);
+}
+.key-result {
+  min-height: 56px;
+}
+.cutin {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  min-height: 56px;
+  padding: 0 18px;
+  background: var(--mor-bordeaux);
+  font-size: 15px;
+}
+.cutin[hidden] {
+  display: none;
+}
+.cutin-tag {
+  padding: 0 10px;
+  background: var(--mor-cream);
+  color: var(--mor-bordeaux);
+  font-weight: 700;
+  font-size: 13px;
+  border-radius: 4px;
+}
+.cutin-name {
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: 0.1em;
+}
+.cutin strong {
+  font-weight: 700;
+}
+.key-button {
+  flex: 0 0 200px;
+  width: 200px;
+  height: 200px;
+  padding: 16px;
+  border: 8px solid var(--mor-dark-brown);
+  border-radius: 50%;
+  background: var(--mor-olive);
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.key-knob {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--mor-knob);
+  transition: transform 80ms ease-out;
+}
+.key-button.is-down .key-knob {
+  background: var(--mor-brass);
+  transform: scale(0.94);
+}
+
+/* 罫線つきの行 */
+.hero-foot {
+  padding-top: 28px;
+}
+.row3 {
+  display: flex;
+  flex-wrap: wrap;
+  border-top: 2px solid var(--mor-ink);
+}
+.row3 > li {
+  flex: 1 1 280px;
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  padding: 14px 20px 16px 0;
+  border-bottom: 1px solid var(--mor-brass);
+  font-size: 16px;
+  font-weight: 700;
+}
+.row3 .en {
+  color: var(--mor-bordeaux);
+}
+.lines {
+  border-top: 2px solid var(--mor-ink);
+  font-size: 18px;
+  font-weight: 700;
+}
+.lines > li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--mor-brass);
+}
+
+/* ボタンとバッジ */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+.cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 60px;
+  padding: 0 30px;
+  background: var(--mor-bordeaux);
+  color: var(--mor-cream);
+  font-weight: 900;
+  font-size: 18px;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: transform 120ms ease-out;
+}
+.cta:hover {
+  background: var(--mor-ink);
+  color: var(--mor-cream);
+}
+.cta:active {
+  transform: scale(0.97);
+}
+.badge {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 60px;
+  padding: 4px 22px;
+  border: 2px solid var(--mor-ink);
+  border-radius: 4px;
+  line-height: 1.35;
+}
+.badge small {
+  font-size: 11px;
+}
+.badge .en {
+  font-weight: 700;
+  font-size: 17px;
+}
+
+/* 段の共通 */
+.section {
+  margin-top: var(--space-section);
+}
+.kicker {
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: var(--mor-bordeaux);
+}
+.h2 {
+  font-weight: 900;
+  font-size: var(--text-h2);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+.crop {
+  overflow: hidden;
+  border: 2px solid var(--mor-ink);
+  background: var(--mor-ink);
+}
+.crop img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 01 打つ */
+.play .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px 56px;
+  padding-top: 20px;
+}
+.play-text {
+  flex: 1 1 520px;
+  min-width: 0;
+  padding-bottom: 32px;
+}
+.play-text .lines {
+  margin-top: 28px;
+}
+.play .crop {
+  flex: 0 1 340px;
+  height: 470px;
+  border-bottom: 0;
+  border-radius: 28px 28px 0 0;
+}
+.play-rule {
+  border-top: 2px solid var(--mor-ink);
+}
+
+/* 02 検定 */
+.drill {
+  padding-top: 80px;
+}
+.drill-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 32px 56px;
+  margin-top: 32px;
+}
+.drill-text {
+  flex: 1 1 480px;
+  min-width: 0;
+}
+.speed {
+  margin-top: 36px;
+}
+.speed-title {
+  margin-bottom: 10px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.speed-scale {
+  display: flex;
+  align-items: flex-end;
+  height: 34px;
+  border-bottom: 2px solid var(--mor-ink);
+}
+.speed-scale span {
+  flex: 1 1 0;
+  height: 45%;
+  border-left: 2px solid var(--mor-ink);
+}
+.speed-scale span:nth-child(5n + 1) {
+  height: 100%;
+}
+.speed-legend {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 13px;
+}
+.note {
+  margin-top: 20px;
+  font-size: 13px;
+}
+.drill-shots {
+  flex: 0 1 520px;
+  display: flex;
+  gap: 16px;
+}
+.drill-shots figure {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.drill-shots figcaption {
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: var(--mor-bordeaux);
+}
+.drill-shots .crop {
+  height: 400px;
+  border-radius: 24px;
+}
+
+/* 03 符牒図鑑 */
+.book {
+  background: var(--mor-ink);
+  color: var(--mor-cream);
+}
+.book .wrap {
+  padding-block: 56px 72px;
+}
+.book .kicker {
+  color: var(--mor-gray);
+}
+.book .row3 {
+  margin-top: 28px;
+  border-top-color: var(--mor-cream);
+}
+.book .row3 > li {
+  border-bottom-color: var(--mor-brown);
+}
+.signals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+  gap: 0 56px;
+  margin-top: 36px;
+}
+.signals > li {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--mor-brown);
+}
+.signal-name {
+  flex: 0 0 62px;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 0.06em;
+}
+.signal-code {
+  flex: 0 0 200px;
+  font-size: 14px;
+  color: var(--mor-amber);
+  white-space: nowrap;
+}
+.signal-mean {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 15px;
+}
+.signals-more {
+  margin-top: 16px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* 料金 */
+.price {
+  padding-top: 80px;
+}
+.plans {
+  margin-top: 28px;
+  border-top: 2px solid var(--mor-ink);
+}
+.plan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 32px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--mor-brass);
+}
+.plan-name {
+  flex: 0 0 300px;
+  font-weight: 900;
+  font-size: 30px;
+}
+.plan-text {
+  flex: 1 1 380px;
+  font-size: 17px;
+}
+.plan--paid {
+  margin-inline: -20px;
+  padding-inline: 20px;
+  border-bottom: 0;
+  background: var(--mor-bordeaux);
+  color: var(--mor-cream);
+}
+
+/* 締め */
+.closing {
+  padding-top: 96px;
+}
+.closing .poster {
+  font-size: clamp(40px, 8.3vw, 120px);
+}
+
+/* フッター */
+.site-footer {
+  margin-top: 72px;
+  border-top: 2px solid var(--mor-ink);
+}
+.site-footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 48px;
+  padding-block: 12px 28px;
+  font-size: 14px;
+}
+.site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 26px;
+}
+.site-footer nav a {
+  padding: 12px 0;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --pad-x: 20px;
+    --space-section: 64px;
+  }
+  .page-nav {
+    gap: 0 16px;
+  }
+  .marks {
+    gap: 10px 16px;
+  }
+  .marks-group {
+    gap: 6px;
+  }
+  /* 「打てました」の帯の場所を電鍵の下へ回し、電鍵の上の空きをなくす */
+  .key-band .wrap {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 20px;
+    padding-block: 24px 16px;
+  }
+  .key-panel {
+    display: contents;
+  }
+  .key-button {
+    order: 1;
+    align-self: center;
+    margin-top: 4px;
+  }
+  .key-result {
+    order: 2;
+  }
+  .row3 > li,
+  .lines {
+    font-size: 15px;
+  }
+  .cta {
+    width: 100%;
+    justify-content: center;
+  }
+  .badge {
+    flex: 1 1 0;
+  }
+  .drill-shots .crop {
+    height: 300px;
+  }
+  .signals > li {
+    gap: 10px;
+  }
+  .signal-name {
+    flex-basis: 50px;
+    font-size: 19px;
+  }
+  .signal-code {
+    flex-basis: 150px;
+    font-size: 11px;
+  }
+  .signal-mean {
+    font-size: 14px;
+  }
+  .plan-name {
+    flex-basis: 100%;
+    font-size: 26px;
+  }
+  .note {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .closing .poster {
+    font-size: 34px;
+  }
+  .mark {
+    width: 16px;
+    height: 16px;
+  }
+  .mark--dash {
+    width: 36px;
+  }
+  .signals > li {
+    gap: 8px;
+  }
+  .signal-name {
+    flex-basis: 40px;
+    font-size: 17px;
+  }
+  .signal-code {
+    flex-basis: 128px;
+    font-size: 10px;
+  }
+  .signal-mean {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .key-knob,
+  .cta {
+    transition: none;
+  }
+}
