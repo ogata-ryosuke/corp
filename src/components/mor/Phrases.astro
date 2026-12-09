@@ -1,0 +1,18 @@
+---
+/**
+ * 見出しなどを、折り返してよい位置で区切った「かたまり」の並びとして出す。
+ * かたまりの中では折り返さず、かたまり同士の間に gap を挟む（日本語は詰め、英語は空白）。
+ */
+import type { Phrase } from '@/components/mor/lp-copy';
+
+interface Props {
+  items: readonly Phrase[];
+  gap: string;
+}
+
+const { items, gap } = Astro.props;
+---
+
+{items.map((phrase, i) => (
+  <Fragment>{i > 0 && gap}<span class="ph">{phrase.map(part => (typeof part === 'string' ? part : <span class="en">{part.en}</span>))}</span></Fragment>
+))}

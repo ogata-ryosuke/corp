@@ -1,0 +1,273 @@
+---
+/**
+ * MOR ランディングページの本体。/mor/（日本語）と /mor/en/（英語）で共有する。
+ * 文言は lp-copy.ts に置き、ここは構造だけを持つ。
+ */
+import '@/components/mor/lp.css';
+import Phrases from '@/components/mor/Phrases.astro';
+import { LANG_LABEL, LP_COPY, formatPattern, type LpLang } from '@/components/mor/lp-copy';
+
+interface Props {
+  lang: LpLang;
+}
+
+const { lang } = Astro.props;
+const copy = LP_COPY[lang];
+const otherLang: LpLang = lang === 'ja' ? 'en' : 'ja';
+
+const site = Astro.site ?? new URL('https://variantcode.co.jp');
+const absolute = (path: string) => new URL(path, site).toString();
+const canonical = absolute(copy.path);
+const ogImage = absolute('/images/mor/icon.png');
+const alternates = [
+  { hreflang: 'ja', href: absolute(LP_COPY.ja.path) },
+  { hreflang: 'en', href: absolute(LP_COPY.en.path) },
+  { hreflang: 'x-default', href: absolute(LP_COPY.ja.path) },
+];
+
+// 英語版は和文フォントを読み込まず、本文も Outfit で組む
+const FONT_FAMILIES: Record<LpLang, string> = {
+  ja: 'family=IBM+Plex+Mono&family=Outfit:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;700;900',
+  en: 'family=IBM+Plex+Mono&family=Outfit:wght@400;700;800;900',
+};
+const fontHref = `https://fonts.googleapis.com/css2?${FONT_FAMILIES[lang]}&display=swap`;
+
+const SOS_GROUPS = ['...', '---', '...'];
+const WPM_TICKS = 21; // 5〜25 WPM を 1 刻みで
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={copy.description} />
+    <meta name="theme-color" content="#E6DCB6" />
+    <link rel="canonical" href={canonical} />
+    {alternates.map(alt => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
+
+    <meta property="og:site_name" content="MOR" />
+    <meta property="og:title" content={copy.title} />
+    <meta property="og:description" content={copy.description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={copy.ogLocale} />
+    <meta property="og:locale:alternate" content={LP_COPY[otherLang].ogLocale} />
+    <meta name="twitter:card" content="summary" />
+
+    <link rel="icon" type="image/png" href="/images/mor/icon.png" />
+    <link rel="apple-touch-icon" href="/images/mor/icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href={fontHref} />
+    <meta name="generator" content={Astro.generator} />
+    <title>{copy.title}</title>
+
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-XHLVD4VBSB"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XHLVD4VBSB');
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">{copy.skip}</a>
+
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="#top">
+          <img src="/images/mor/icon.png" alt="" width="36" height="36" />
+          <span class="en">MOR</span>
+        </a>
+        <nav class="page-nav" aria-label={copy.nav.label}>
+          <a href="#play">{copy.nav.play}</a>
+          <a href="#drill">{copy.nav.drill}</a>
+          <a href="#book">{copy.nav.book}</a>
+          <a href="#price">{copy.nav.price}</a>
+        </nav>
+        <a class="lang-switch" href={LP_COPY[otherLang].path} hreflang={otherLang} lang={otherLang}>{LANG_LABEL[otherLang]}</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section id="top" aria-labelledby="hero-h">
+        <div class="wrap hero-head">
+          <p class="eyebrow"><Phrases items={copy.hero.eyebrow} gap=" " /></p>
+          <h1 id="hero-h" class="poster">
+            <Phrases items={copy.hero.title} gap={copy.phraseGap} />
+          </h1>
+        </div>
+
+        <div id="key" class="key-band" data-sos-key>
+          <div class="ticks ticks--light" aria-hidden="true"></div>
+          <div class="wrap">
+            <div class="key-panel">
+              <p class="key-lead"><Phrases items={copy.hero.keyLead} gap={copy.phraseGap} /></p>
+              <div class="marks" role="img" aria-label={copy.hero.marksLabel}>
+                {
+                  SOS_GROUPS.map(group => (
+                    <div class="marks-group">
+                      {group.split('').map(symbol => (
+                        <span class:list={['mark', { 'mark--dash': symbol === '-' }]} data-mark />
+                      ))}
+                    </div>
+                  ))
+                }
+              </div>
+              <div class="gauge">
+                <div class="gauge-bar">
+                  <span class="gauge-fill" data-gauge-fill></span>
+                  <span class="gauge-line" aria-hidden="true"></span>
+                </div>
+                <div class="gauge-legend mono"><span>{copy.hero.gaugeDot}</span><span>{copy.hero.gaugeDash}</span></div>
+              </div>
+              <div class="key-result" aria-live="polite">
+                <p class="cutin" data-key-result hidden>
+                  <span class="cutin-tag">{copy.hero.cutinTag}</span>
+                  <span class="cutin-name en">SOS</span>
+                  <span>{copy.hero.cutinMean}</span>
+                  <strong>{copy.hero.cutinDone}</strong>
+                </p>
+              </div>
+            </div>
+            <button class="key-button" type="button" aria-label={copy.hero.keyButtonLabel} data-key-button>
+              <span class="key-knob"></span>
+            </button>
+          </div>
+          <div class="ticks ticks--light" aria-hidden="true"></div>
+        </div>
+
+        <div class="wrap hero-foot">
+          <ul class="row3">
+            {copy.hero.points.map((point, i) => <li><span class="en">{'ABC'[i]}</span>{point}</li>)}
+          </ul>
+          <div class="actions">
+            <a class="cta" href="#key">{copy.cta}</a>
+            <span class="badge"><small>{copy.comingSoon}</small><span class="en">App Store</span></span>
+            <span class="badge"><small>{copy.comingSoon}</small><span class="en">Google Play</span></span>
+          </div>
+        </div>
+      </section>
+
+      <section id="play" class="section play" aria-labelledby="play-h">
+        <div class="ticks" aria-hidden="true"></div>
+        <div class="wrap">
+          <div class="play-text">
+            <p class="kicker mono">{copy.play.kicker}</p>
+            <h2 id="play-h" class="h2"><Phrases items={copy.play.title} gap={copy.phraseGap} /></h2>
+            <ul class="lines">
+              {copy.play.lines.map(line => <li>{line}</li>)}
+            </ul>
+          </div>
+          <div class="crop">
+            <img src="/images/mor/top.webp" alt={copy.play.shotAlt} width="660" height="1434" loading="lazy" decoding="async" />
+          </div>
+        </div>
+        <div class="play-rule"></div>
+      </section>
+
+      <section id="drill" class="wrap drill" aria-labelledby="drill-h">
+        <p class="kicker mono">{copy.drill.kicker}</p>
+        <h2 id="drill-h" class="h2"><Phrases items={copy.drill.title} gap={copy.phraseGap} /></h2>
+        <div class="drill-body">
+          <div class="drill-text">
+            <ul class="lines">
+              {copy.drill.lines.map(line => <li>{line}</li>)}
+            </ul>
+            <div class="speed">
+              <p class="speed-title">{copy.drill.speedTitle}</p>
+              <div class="speed-scale" aria-hidden="true">
+                {Array.from({ length: WPM_TICKS }, () => <span />)}
+              </div>
+              <div class="speed-legend mono">{copy.drill.speedLegend.map(label => <span>{label}</span>)}</div>
+            </div>
+            <p class="note">{copy.drill.note}</p>
+          </div>
+          <div class="drill-shots">
+            <figure>
+              <figcaption class="mono">{copy.drill.keyingCaption}</figcaption>
+              <div class="crop">
+                <img src="/images/mor/keying.webp" alt={copy.drill.keyingAlt} width="660" height="1434" loading="lazy" decoding="async" />
+              </div>
+            </figure>
+            <figure>
+              <figcaption class="mono">{copy.drill.listeningCaption}</figcaption>
+              <div class="crop">
+                <img src="/images/mor/listening.webp" alt={copy.drill.listeningAlt} width="660" height="1434" loading="lazy" decoding="async" />
+              </div>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="book" class="section book" aria-labelledby="book-h">
+        <div class="ticks ticks--light" aria-hidden="true"></div>
+        <div class="wrap">
+          <p class="kicker mono">{copy.book.kicker}</p>
+          <h2 id="book-h" class="h2"><Phrases items={copy.book.title} gap={copy.phraseGap} /></h2>
+          <ul class="row3">
+            {copy.book.points.map(point => <li>{point}</li>)}
+          </ul>
+          <ul class="signals">
+            {
+              copy.book.signals.map(signal => (
+                <li>
+                  <span class="signal-name en">{signal.name}</span>
+                  <span class="signal-code mono" aria-hidden="true">{formatPattern(signal.pattern, copy)}</span>
+                  <span class="signal-mean">{signal.mean}</span>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="signals-more">{copy.book.more}</p>
+        </div>
+      </section>
+
+      <section id="price" class="wrap price" aria-labelledby="price-h">
+        <h2 id="price-h" class="h2">{copy.price.title}</h2>
+        <div class="plans">
+          {
+            copy.price.plans.map(plan => (
+              <div class:list={['plan', { 'plan--paid': plan.isPaid }]}>
+                <p class="plan-name">
+                  {plan.name}
+                  {plan.price && <span class="en"> {plan.price}</span>}
+                </p>
+                <p class="plan-text">{plan.text}</p>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="wrap closing" aria-labelledby="end-h">
+        <h2 id="end-h" class="poster">
+          <Phrases items={copy.closing.title} gap={copy.phraseGap} />
+        </h2>
+        <div class="actions">
+          <a class="cta" href="#key">{copy.cta}</a>
+          <span class="badge"><small>{copy.comingSoon}</small><span class="en">App Store</span></span>
+          <span class="badge"><small>{copy.comingSoon}</small><span class="en">Google Play</span></span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <nav aria-label={copy.footer.label}>
+          {copy.footer.links.map(link => <a href={link.path} hreflang={link.hreflang}>{link.label}</a>)}
+        </nav>
+        <p>© {copy.footer.company}</p>
+      </div>
+    </footer>
+
+    <script>
+      import { initSosKey } from '@/components/mor/sos-key';
+
+      const root = document.querySelector<HTMLElement>('[data-sos-key]');
+      if (root) initSosKey(root);
+    </script>
+  </body>
+</html>
