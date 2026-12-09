@@ -637,8 +637,24 @@ ul {
   .marks-group {
     gap: 6px;
   }
+  /* 「打てました」の帯の場所を電鍵の下へ回し、電鍵の上の空きをなくす */
+  .key-band .wrap {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 20px;
+    padding-block: 24px 16px;
+  }
+  .key-panel {
+    display: contents;
+  }
   .key-button {
-    margin-inline: auto;
+    order: 1;
+    align-self: center;
+    margin-top: 4px;
+  }
+  .key-result {
+    order: 2;
   }
   .row3 > li,
   .lines {

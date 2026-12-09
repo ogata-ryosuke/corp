@@ -65,6 +65,11 @@ export function initSosKey(root: HTMLElement): void {
 
   const press = () => {
     if (pressedAt !== null) return;
+    // 9 打そろったあとの次の 1 打は、最初からやり直す。
+    if (matchedCount(seq) === TARGET.length) {
+      seq = '';
+      render();
+    }
     pressedAt = performance.now();
     tone.start();
     button.classList.add('is-down');
