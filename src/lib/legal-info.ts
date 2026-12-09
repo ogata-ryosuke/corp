@@ -44,6 +44,8 @@ export const LEGAL_INFO: LegalInfo = {
 export interface LegalLink {
   path: string;
   label: string;
+  /** リンク先の言語が、リンクを置くページと違うときだけ指定する */
+  hreflang?: 'ja' | 'en';
 }
 
 /** MOR 法務 3 ページの相互リンク定義 */
@@ -61,6 +63,6 @@ export const LEGAL_LINKS: readonly LegalLink[] = [
 export const LEGAL_LINKS_EN: readonly LegalLink[] = [
   { path: '/mor/en/privacy/', label: 'Privacy Policy' },
   { path: '/mor/en/terms/', label: 'Terms of Use' },
-  { path: '/mor/tokushoho/', label: 'Specified Commercial Transactions Act Notation (Japanese)' },
-  { path: '/mor/support/', label: 'Support (Japanese)' },
+  { path: '/mor/tokushoho/', label: 'Specified Commercial Transactions Act Notation (Japanese)', hreflang: 'ja' },
+  { path: '/mor/support/', label: 'Support (Japanese)', hreflang: 'ja' },
 ];

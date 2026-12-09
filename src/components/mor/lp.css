@@ -1,4 +1,4 @@
-/* MOR ランディングページ（/mor/）専用。コーポレートの Tailwind とは切り離している。 */
+/* MOR ランディングページ（/mor/ と /mor/en/）専用。コーポレートの Tailwind とは切り離している。 */
 :root {
   --mor-cream: #e6dcb6;
   --mor-ink: #3e1900;
@@ -13,6 +13,7 @@
 
   --font-ja: 'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
   --font-en: Outfit, var(--font-ja);
+  --font-body: var(--font-ja);
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
   --pad-x: 48px;
@@ -20,6 +21,16 @@
   --text-poster: clamp(46px, 8.3vw, 120px);
   --text-h2: clamp(34px, 6vw, 84px);
   --tick: 12px;
+}
+
+/* 英語版は本文も欧文フォントで組む。語が長いぶん、大見出しを少し抑える */
+:root:lang(en) {
+  --font-body: Outfit, 'Helvetica Neue', Arial, sans-serif;
+  --text-poster: clamp(40px, 7.6vw, 112px);
+  --text-h2: clamp(32px, 5.6vw, 80px);
+}
+:root:lang(en) .closing .poster {
+  font-size: clamp(34px, 7.6vw, 112px);
 }
 
 *,
@@ -36,7 +47,7 @@ body {
   margin: 0;
   background: var(--mor-cream);
   color: var(--mor-ink);
-  font-family: var(--font-ja);
+  font-family: var(--font-body);
   line-height: 1.6;
   overflow-x: hidden;
   -webkit-text-size-adjust: 100%;
@@ -139,9 +150,24 @@ ul {
   font-size: 14px;
   font-weight: 700;
 }
+.page-nav {
+  margin-left: auto;
+}
 .page-nav a {
   padding: 12px 0;
   text-decoration: none;
+}
+.lang-switch {
+  padding: 7px 12px;
+  border: 2px solid var(--mor-ink);
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.lang-switch:hover {
+  background: var(--mor-ink);
+  color: var(--mor-cream);
 }
 
 /* ヒーロー */
@@ -629,7 +655,17 @@ ul {
     --space-section: 64px;
   }
   .page-nav {
+    flex-basis: 100%;
     gap: 0 16px;
+    margin-left: 0;
+  }
+  /* ロゴの行の右端に置き、ページ内ナビは次の行へ送る */
+  .lang-switch {
+    order: -1;
+    margin-left: auto;
+  }
+  .brand {
+    order: -2;
   }
   .marks {
     gap: 10px 16px;
