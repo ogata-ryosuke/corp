@@ -370,6 +370,7 @@ ul {
 .actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 12px;
   margin-top: 24px;
 }
@@ -402,6 +403,32 @@ ul {
   border: 2px solid var(--mor-ink);
   border-radius: 4px;
   line-height: 1.35;
+}
+/* App Store：QR コードと公式バッジを 1 つのリンクにする。バッジは加工せず、周りに余白を取る */
+.store {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 4px 16px 4px 4px;
+  border: 2px solid var(--mor-ink);
+  border-radius: 4px;
+  text-decoration: none;
+  transition: transform 120ms ease-out;
+}
+.store:hover {
+  border-color: var(--mor-bordeaux);
+}
+.store:active {
+  transform: scale(0.97);
+}
+.store-qr {
+  display: block;
+  width: 96px;
+  height: 96px;
+  fill: var(--mor-ink);
+}
+.store img {
+  display: block;
 }
 .badge small {
   font-size: 11px;
@@ -700,6 +727,10 @@ ul {
     width: 100%;
     justify-content: center;
   }
+  .store {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
   .badge {
     flex: 1 1 0;
   }
@@ -761,7 +792,8 @@ ul {
     scroll-behavior: auto;
   }
   .key-knob,
-  .cta {
+  .cta,
+  .store {
     transition: none;
   }
 }

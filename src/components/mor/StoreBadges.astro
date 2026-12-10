@@ -1,0 +1,25 @@
+---
+/**
+ * ストアへの導線。App Store は公式バッジと QR コードを 1 つのリンクにまとめる
+ * （パソコンでは QR を読み取り、スマートフォンではタップして開く）。
+ * Google Play は公開前のため、文字だけの「近日公開」を出す。
+ */
+import type { LpCopy } from '@/components/mor/lp-copy';
+import { qrPath } from '@/components/mor/qr';
+
+interface Props {
+  copy: LpCopy;
+}
+
+const { copy } = Astro.props;
+const { appStore } = copy;
+const qr = qrPath(appStore.url);
+---
+
+<a class="store" href={appStore.url}>
+  <svg class="store-qr" viewBox={`0 0 ${qr.size} ${qr.size}`} aria-hidden="true" shape-rendering="crispEdges">
+    <path d={qr.d}></path>
+  </svg>
+  <img src={appStore.badgeSrc} alt={appStore.badgeAlt} width={appStore.badgeWidth} height={appStore.badgeHeight} />
+</a>
+<span class="badge"><small>{copy.comingSoon}</small><span class="en">Google Play</span></span>
