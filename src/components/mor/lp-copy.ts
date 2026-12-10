@@ -31,6 +31,15 @@ interface Plan {
   isPaid?: boolean;
 }
 
+/** ストアのページへのリンクと、Apple 公式バッジ（言語別の画像。加工しない） */
+interface StoreLink {
+  url: string;
+  badgeSrc: string;
+  badgeAlt: string;
+  badgeWidth: number;
+  badgeHeight: number;
+}
+
 export interface LpCopy {
   path: string;
   ogLocale: string;
@@ -57,6 +66,7 @@ export interface LpCopy {
     points: readonly string[];
   };
   cta: string;
+  appStore: StoreLink;
   comingSoon: string;
   play: { kicker: string; title: readonly Phrase[]; lines: readonly string[]; shotAlt: string };
   drill: {
@@ -84,6 +94,11 @@ export interface LpCopy {
 }
 
 export const SIGNAL_TOTAL = 200;
+
+const APP_STORE_ID = 'id6841817161';
+/** 公式バッジの表示の高さ（Apple の指定で 40px 以上）。幅は元の画像の縦横比から出す */
+const BADGE_HEIGHT = 44;
+const badgeWidth = (sourceWidth: number, sourceHeight: number) => Math.round((sourceWidth / sourceHeight) * BADGE_HEIGHT);
 
 /** 図鑑から抜き出して載せる符牒。並びと符号は両言語で共通 */
 const SIGNAL_PATTERNS = [
@@ -144,6 +159,13 @@ const ja: LpCopy = {
     ],
   },
   cta: '9 回、押してみる',
+  appStore: {
+    url: `https://apps.apple.com/jp/app/${APP_STORE_ID}`,
+    badgeSrc: '/images/mor/app-store-badge-ja.svg',
+    badgeAlt: 'App Store からダウンロード',
+    badgeWidth: badgeWidth(108.85157, 40),
+    badgeHeight: BADGE_HEIGHT,
+  },
   comingSoon: '近日公開',
   play: {
     kicker: '01 ／ 打つ',
@@ -217,23 +239,23 @@ const en: LpCopy = {
   ogLocale: 'en_US',
   title: 'MOR | Learn Morse code by tapping it out',
   description:
-    `Nine presses make SOS. MOR is an app for learning Morse code by tapping it out (iOS / Android). The key and the ${SIGNAL_TOTAL}-entry Signal Dictionary are free.`,
+    `Nine taps. That’s SOS. MOR is an iOS and Android app for learning Morse code by tapping it out. The telegraph key and all ${SIGNAL_TOTAL} Signal Dictionary entries are free.`,
   phraseGap: ' ',
   dot: '•',
   dash: '–',
   skip: 'Skip to content',
-  nav: { label: 'On this page', play: 'Keying', drill: 'Exam', book: 'Dictionary', price: 'Pricing' },
+  nav: { label: 'On this page', play: 'Tap', drill: 'Exam', book: 'Dictionary', price: 'Pricing' },
   hero: {
     eyebrow: [['Learn Morse code by tapping it out'], ['/ iOS · Android']],
-    title: [['Nine presses'], ['make SOS.']],
+    title: [['Nine taps.'], ['That’s SOS.']],
     keyLead: [['Three short, three long, three short.'], ['Try it right here.']],
     marksLabel: 'The SOS code. One mark lights up with each press',
     gaugeDot: 'dit',
-    gaugeDash: 'past the line: dah',
+    gaugeDash: 'hold past the line for a dah',
     cutinTag: 'Distress',
     cutinMean: 'International distress signal',
-    cutinDone: 'You sent it.',
-    keyButtonLabel: 'Telegraph key. A short press is a dit, a long press is a dah',
+    cutinDone: 'You did it.',
+    keyButtonLabel: 'Telegraph key. Press briefly for a dit, hold for a dah',
     points: [
       'After SOS, you can send “thank you” too',
       'That beeping in the movies? You’ll be able to read it',
@@ -241,9 +263,17 @@ const en: LpCopy = {
     ],
   },
   cta: 'Tap it 9 times',
+  // 国を指定しない URL。開いた人の地域のストアへ送られる
+  appStore: {
+    url: `https://apps.apple.com/app/${APP_STORE_ID}`,
+    badgeSrc: '/images/mor/app-store-badge-en.svg',
+    badgeAlt: 'Download on the App Store',
+    badgeWidth: badgeWidth(119.66407, 40),
+    badgeHeight: BADGE_HEIGHT,
+  },
   comingSoon: 'Coming soon',
   play: {
-    kicker: '01 / Keying',
+    kicker: '01 / Tap',
     title: [['Tap,'], ['and the screen answers.']],
     lines: [
       'Your dits and dahs turn into letters as you tap',
@@ -256,29 +286,29 @@ const en: LpCopy = {
     kicker: '02 / Exam',
     title: [['Send without looking.'], ['Read by ear.']],
     lines: [
-      'Keep the hints on. No rote memorization needed',
+      'Keep the hints on. No memorizing required',
       'Five questions per chapter. Done in a spare minute',
       'Can’t play sound? Practice with light and vibration',
     ],
     speedTitle: 'Go at your own pace',
-    speedLegend: ['5 WPM slow', '15', 'fast 25 WPM'],
-    note: '* This is practice within the app, not an official qualification or certification exam',
-    keyingCaption: 'Keying',
-    keyingAlt: 'Keying exam screen',
+    speedLegend: ['5 WPM (slow)', '15', '25 WPM (fast)'],
+    note: '* In-app practice only. Not an official qualification or certification exam',
+    keyingCaption: 'Sending',
+    keyingAlt: 'Sending exam screen',
     listeningCaption: 'Listening',
     listeningAlt: 'Listening exam screen',
   },
   book: {
     kicker: '03 / Signal Dictionary',
-    title: [['That signal'], ['means something.']],
+    title: [['Every signal'], ['means something.']],
     points: ['SOS, the call the Titanic sent. Read the history behind it', 'Curious about a signal? Hear it on the spot'],
     signals: withMeanings({
       SOS: 'International distress signal',
       CQ: 'Calling any station',
-      DE: 'This is',
+      DE: 'From (this is)',
       K: 'Go ahead',
       R: 'Received',
-      AS: 'Wait',
+      AS: 'Stand by',
       GM: 'Good morning',
       TU: 'Thank you',
       QTH: 'My location',
@@ -286,18 +316,18 @@ const en: LpCopy = {
       '88': 'Love and kisses',
       SK: 'End of contact',
     }),
-    more: `${SIGNAL_REST} more. All free to read`,
+    more: `Plus ${SIGNAL_REST} more, all free to read`,
   },
   price: {
     title: 'Start for free.',
     plans: [
       {
         name: 'Free',
-        text: `3 keying chapters, 1 listening chapter and all ${SIGNAL_TOTAL} dictionary entries. Enough to send SOS and say hello`,
+        text: `3 sending chapters, 1 listening chapter and all ${SIGNAL_TOTAL} dictionary entries. Enough to send SOS and say hello`,
       },
       {
         name: 'A little each day',
-        text: 'Keep going without paying. Watch a video ad to the end to open up to 3 chapters a day (that day, on that device only)',
+        text: 'Keep going without paying. Watch a video ad to the end to unlock a chapter, up to 3 a day (for that day, on that device only)',
       },
       {
         name: 'Pay once',

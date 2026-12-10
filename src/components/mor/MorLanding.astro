@@ -5,6 +5,7 @@
  */
 import '@/components/mor/lp.css';
 import Phrases from '@/components/mor/Phrases.astro';
+import StoreBadges from '@/components/mor/StoreBadges.astro';
 import { LANG_LABEL, LP_COPY, formatPattern, type LpLang } from '@/components/mor/lp-copy';
 
 interface Props {
@@ -145,8 +146,7 @@ const WPM_TICKS = 21; // 5〜25 WPM を 1 刻みで
           </ul>
           <div class="actions">
             <a class="cta" href="#key">{copy.cta}</a>
-            <span class="badge"><small>{copy.comingSoon}</small><span class="en">App Store</span></span>
-            <span class="badge"><small>{copy.comingSoon}</small><span class="en">Google Play</span></span>
+            <StoreBadges copy={copy} />
           </div>
         </div>
       </section>
@@ -248,8 +248,7 @@ const WPM_TICKS = 21; // 5〜25 WPM を 1 刻みで
         </h2>
         <div class="actions">
           <a class="cta" href="#key">{copy.cta}</a>
-          <span class="badge"><small>{copy.comingSoon}</small><span class="en">App Store</span></span>
-          <span class="badge"><small>{copy.comingSoon}</small><span class="en">Google Play</span></span>
+          <StoreBadges copy={copy} />
         </div>
       </section>
     </main>
