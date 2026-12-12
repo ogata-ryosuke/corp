@@ -394,7 +394,7 @@ ul {
 .cta:active {
   transform: scale(0.97);
 }
-/* ストア：QR コードとストア名を 1 つのリンクにする。App Store の公式バッジは加工せず、周りに余白を取る */
+/* ストア：QR コードと公式バッジを 1 つのリンクにする。バッジは加工せず、周りに余白を取る */
 .store {
   display: inline-flex;
   align-items: center;
@@ -419,21 +419,6 @@ ul {
 }
 .store img {
   display: block;
-}
-/* Google Play：公式バッジの代わりに文字で出す */
-.store-name {
-  display: inline-flex;
-  flex-direction: column;
-  justify-content: center;
-  color: var(--mor-ink);
-  line-height: 1.35;
-}
-.store-name small {
-  font-size: 11px;
-}
-.store-name .en {
-  font-weight: 700;
-  font-size: 17px;
 }
 
 /* 段の共通 */
