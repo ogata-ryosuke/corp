@@ -40,6 +40,15 @@ interface StoreLink {
   badgeHeight: number;
 }
 
+/** Google Play への導線。公式バッジは置かず、文字で出す */
+interface PlayLink {
+  url: string;
+  /** ストア名の上に小さく出す一言 */
+  kicker: string;
+  /** リンクの読み上げ名 */
+  label: string;
+}
+
 export interface LpCopy {
   path: string;
   ogLocale: string;
@@ -67,7 +76,7 @@ export interface LpCopy {
   };
   cta: string;
   appStore: StoreLink;
-  comingSoon: string;
+  googlePlay: PlayLink;
   play: { kicker: string; title: readonly Phrase[]; lines: readonly string[]; shotAlt: string };
   drill: {
     kicker: string;
@@ -96,6 +105,7 @@ export interface LpCopy {
 export const SIGNAL_TOTAL = 200;
 
 const APP_STORE_ID = 'id6841817161';
+const GOOGLE_PLAY_URL = 'https://play.google.com/store/apps/details?id=jp.co.variantcode.mor';
 /** 公式バッジの表示の高さ（Apple の指定で 40px 以上）。幅は元の画像の縦横比から出す */
 const BADGE_HEIGHT = 44;
 const badgeWidth = (sourceWidth: number, sourceHeight: number) => Math.round((sourceWidth / sourceHeight) * BADGE_HEIGHT);
@@ -166,7 +176,11 @@ const ja: LpCopy = {
     badgeWidth: badgeWidth(108.85157, 40),
     badgeHeight: BADGE_HEIGHT,
   },
-  comingSoon: '近日公開',
+  googlePlay: {
+    url: `${GOOGLE_PLAY_URL}&hl=ja`,
+    kicker: 'Android 版',
+    label: 'Google Play で手に入れよう',
+  },
   play: {
     kicker: '01 ／ 打つ',
     title: [['打つと、'], ['画面が応える。']],
@@ -271,7 +285,12 @@ const en: LpCopy = {
     badgeWidth: badgeWidth(119.66407, 40),
     badgeHeight: BADGE_HEIGHT,
   },
-  comingSoon: 'Coming soon',
+  // 言語を指定しない URL。開いた人の端末の言語で表示される
+  googlePlay: {
+    url: GOOGLE_PLAY_URL,
+    kicker: 'GET IT ON',
+    label: 'Get it on Google Play',
+  },
   play: {
     kicker: '01 / Tap',
     title: [['Tap,'], ['and the screen answers.']],

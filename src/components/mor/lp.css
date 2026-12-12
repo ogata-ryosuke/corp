@@ -394,17 +394,7 @@ ul {
 .cta:active {
   transform: scale(0.97);
 }
-.badge {
-  display: inline-flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 60px;
-  padding: 4px 22px;
-  border: 2px solid var(--mor-ink);
-  border-radius: 4px;
-  line-height: 1.35;
-}
-/* App Store：QR コードと公式バッジを 1 つのリンクにする。バッジは加工せず、周りに余白を取る */
+/* ストア：QR コードとストア名を 1 つのリンクにする。App Store の公式バッジは加工せず、周りに余白を取る */
 .store {
   display: inline-flex;
   align-items: center;
@@ -430,10 +420,18 @@ ul {
 .store img {
   display: block;
 }
-.badge small {
+/* Google Play：公式バッジの代わりに文字で出す */
+.store-name {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  color: var(--mor-ink);
+  line-height: 1.35;
+}
+.store-name small {
   font-size: 11px;
 }
-.badge .en {
+.store-name .en {
   font-weight: 700;
   font-size: 17px;
 }
@@ -730,9 +728,6 @@ ul {
   .store {
     flex: 1 1 100%;
     justify-content: center;
-  }
-  .badge {
-    flex: 1 1 0;
   }
   .drill-shots .crop {
     height: 300px;
