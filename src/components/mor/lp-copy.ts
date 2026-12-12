@@ -40,13 +40,13 @@ interface StoreLink {
   badgeHeight: number;
 }
 
-/** Google Play への導線。公式バッジは置かず、文字で出す */
-interface PlayLink {
-  url: string;
-  /** ストア名の上に小さく出す一言 */
-  kicker: string;
-  /** リンクの読み上げ名 */
-  label: string;
+/**
+ * Google Play への導線。公式バッジ (PNG) は周りに透明な余白を含むので、
+ * 黒い本体が App Store のバッジと同じ高さになる大きさで出す。
+ */
+interface PlayLink extends StoreLink {
+  /** 画像の左右にある透明な余白 (表示時の px)。この分だけ外側へ寄せて並びをそろえる */
+  badgeInsetX: number;
 }
 
 export interface LpCopy {
@@ -109,6 +109,22 @@ const GOOGLE_PLAY_URL = 'https://play.google.com/store/apps/details?id=jp.co.var
 /** 公式バッジの表示の高さ（Apple の指定で 40px 以上）。幅は元の画像の縦横比から出す */
 const BADGE_HEIGHT = 44;
 const badgeWidth = (sourceWidth: number, sourceHeight: number) => Math.round((sourceWidth / sourceHeight) * BADGE_HEIGHT);
+
+/** Google Play の公式バッジ画像の大きさ (px)。言語によって余白の取り方が違う */
+const PLAY_BADGE_SOURCE = { width: 646, height: 250 };
+
+/**
+ * 黒い本体が BADGE_HEIGHT になる表示サイズを返す。
+ * body* は元画像の中で本体が占める範囲 (px。bodyBottom はその行を含む)。
+ */
+function playBadgeSize(body: { bodyTop: number; bodyBottom: number; bodyLeft: number }) {
+  const scale = BADGE_HEIGHT / (body.bodyBottom - body.bodyTop + 1);
+  return {
+    badgeWidth: Math.round(PLAY_BADGE_SOURCE.width * scale),
+    badgeHeight: Math.round(PLAY_BADGE_SOURCE.height * scale),
+    badgeInsetX: Math.round(body.bodyLeft * scale),
+  };
+}
 
 /** 図鑑から抜き出して載せる符牒。並びと符号は両言語で共通 */
 const SIGNAL_PATTERNS = [
@@ -178,8 +194,9 @@ const ja: LpCopy = {
   },
   googlePlay: {
     url: `${GOOGLE_PLAY_URL}&hl=ja`,
-    kicker: 'Android 版',
-    label: 'Google Play で手に入れよう',
+    badgeSrc: '/images/mor/google-play-badge-ja.png',
+    badgeAlt: 'Google Play で手に入れよう',
+    ...playBadgeSize({ bodyTop: 29, bodyBottom: 220, bodyLeft: 0 }),
   },
   play: {
     kicker: '01 ／ 打つ',
@@ -288,8 +305,9 @@ const en: LpCopy = {
   // 言語を指定しない URL。開いた人の端末の言語で表示される
   googlePlay: {
     url: GOOGLE_PLAY_URL,
-    kicker: 'GET IT ON',
-    label: 'Get it on Google Play',
+    badgeSrc: '/images/mor/google-play-badge-en.png',
+    badgeAlt: 'Get it on Google Play',
+    ...playBadgeSize({ bodyTop: 41, bodyBottom: 208, bodyLeft: 41 }),
   },
   play: {
     kicker: '01 / Tap',
